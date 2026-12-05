@@ -1,0 +1,409 @@
+/* ============================================
+   VIBRANT THEME — Energetic, Outreach
+   Deep teal #0E7C7B + coral #F26B4E + amber #F4A261
+   Bold sans-serif, rounded UI, radial gradients
+   ============================================ */
+
+body.theme-vibrant {
+  background-color: #FAFBFC;
+  color: #2D3748;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* --- Header --- */
+body.theme-vibrant .site-header .topbar {
+  background: #0E7C7B;
+}
+body.theme-vibrant .site-header .topbar .topbar-contact li a,
+body.theme-vibrant .site-header .topbar .topbar-contact li {
+  color: #FFF;
+}
+body.theme-vibrant .site-header .topbar .topbar-contact li i {
+  color: #F4A261;
+}
+body.theme-vibrant .site-header .topbar .btn-gold {
+  background: #F26B4E;
+  color: #fff;
+  border: none;
+  font-weight: 700;
+  border-radius: 24px;
+}
+
+/* --- Navigation --- */
+body.theme-vibrant .site-header .main-menu-wrapper {
+  background: #fff;
+  border-bottom: 3px solid #F26B4E;
+}
+body.theme-vibrant .site-header .logo .logo-text {
+  color: #0E7C7B;
+  font-weight: 800;
+}
+body.theme-vibrant .site-header .navigation .sf-menu > li > a {
+  color: #4A5568;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+body.theme-vibrant .site-header .navigation .sf-menu > li > a:hover,
+body.theme-vibrant .site-header .navigation .sf-menu > li.active > a {
+  color: #F26B4E;
+}
+
+/* --- Hero --- */
+body.theme-vibrant .site-hero {
+  background: radial-gradient(ellipse at 30% 50%, #0E7C7B 0%, #0A5E5D 60%, #084A49 100%);
+  text-align: center;
+}
+body.theme-vibrant .site-hero .hero-eyebrow {
+  color: #F4A261;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+body.theme-vibrant .site-hero .hero-title {
+  color: #fff;
+  font-weight: 800;
+}
+body.theme-vibrant .site-hero .hero-sub {
+  color: #B2DFDB;
+}
+body.theme-vibrant .site-hero .hero-chip {
+  background: rgba(244,162,97,0.2);
+  color: #F4A261;
+  border: 1px solid rgba(244,162,97,0.4);
+  border-radius: 24px;
+}
+
+/* --- Buttons --- */
+body.theme-vibrant .btn-gold {
+  background: #F26B4E;
+  color: #fff;
+  font-weight: 700;
+  border: none;
+  border-radius: 24px;
+  padding: 12px 32px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 13px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 14px rgba(242,107,78,0.35);
+}
+body.theme-vibrant .btn-gold:hover {
+  background: #E85A3D;
+  box-shadow: 0 6px 20px rgba(242,107,78,0.45);
+  transform: translateY(-2px);
+}
+body.theme-vibrant .btn-primary {
+  background: #0E7C7B;
+  border-color: #0E7C7B;
+  font-weight: 700;
+  border-radius: 24px;
+}
+body.theme-vibrant .btn-primary:hover {
+  background: #0A5E5D;
+  transform: translateY(-2px);
+}
+
+/* --- Service Strip --- */
+body.theme-vibrant .service-strip {
+  background: linear-gradient(135deg, #F26B4E 0%, #F4A261 100%);
+}
+body.theme-vibrant .service-strip .service-item .day {
+  color: #fff;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+body.theme-vibrant .service-strip .service-item .time {
+  color: #fff;
+  font-weight: 700;
+}
+body.theme-vibrant .service-strip .service-item .service-name {
+  color: rgba(255,255,255,0.85);
+}
+body.theme-vibrant .service-strip .service-item i {
+  color: #fff;
+}
+
+/* --- Section Headings --- */
+body.theme-vibrant .section-heading .eyebrow {
+  color: #F26B4E;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+body.theme-vibrant .section-heading h2 {
+  color: #0E7C7B;
+  font-weight: 800;
+}
+body.theme-vibrant .section-heading .heading-rule {
+  background: linear-gradient(90deg, #F26B4E, #F4A261);
+}
+
+/* --- Cards --- */
+body.theme-vibrant .about-card {
+  background: #fff;
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  transition: all 0.3s ease;
+}
+body.theme-vibrant .about-card:hover {
+  box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+  transform: translateY(-6px);
+}
+body.theme-vibrant .about-card .icon {
+  color: #F26B4E;
+}
+body.theme-vibrant .about-card h3 {
+  color: #0E7C7B;
+  font-weight: 800;
+}
+body.theme-vibrant .about-card .more {
+  color: #F26B4E;
+  font-weight: 700;
+}
+
+/* --- Event Cards --- */
+body.theme-vibrant .event-card {
+  background: #fff;
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  transition: all 0.3s ease;
+}
+body.theme-vibrant .event-card:hover {
+  box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+  transform: translateY(-6px);
+}
+body.theme-vibrant .event-card .event-date-box {
+  background: linear-gradient(135deg, #F26B4E, #F4A261);
+  color: #fff;
+  border-radius: 16px 16px 0 0;
+}
+body.theme-vibrant .event-card .event-card-body h4 a {
+  color: #0E7C7B;
+  font-weight: 800;
+}
+body.theme-vibrant .event-card .details {
+  color: #F26B4E;
+  font-weight: 700;
+}
+
+/* --- News Cards --- */
+body.theme-vibrant .news-card {
+  background: #fff;
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  transition: all 0.3s ease;
+}
+body.theme-vibrant .news-card:hover {
+  box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+  transform: translateY(-6px);
+}
+body.theme-vibrant .news-card .news-body h4 a {
+  color: #0E7C7B;
+  font-weight: 800;
+}
+body.theme-vibrant .news-card .news-date {
+  background: #F26B4E;
+  color: #fff;
+  border-radius: 24px;
+}
+body.theme-vibrant .news-card .read-more {
+  color: #F26B4E;
+  font-weight: 700;
+}
+
+/* --- Footer --- */
+body.theme-vibrant .site-footer {
+  background: #0E7C7B;
+  color: #B2DFDB;
+}
+body.theme-vibrant .site-footer .footer-widget-title {
+  color: #F4A261;
+  font-weight: 800;
+  border-bottom: 2px solid rgba(244,162,97,0.3);
+  padding-bottom: 10px;
+}
+body.theme-vibrant .site-footer a {
+  color: #B2DFDB;
+}
+body.theme-vibrant .site-footer a:hover {
+  color: #F4A261;
+}
+body.theme-vibrant .site-footer-bottom {
+  background: #095453;
+  color: #B2DFDB;
+}
+
+/* --- Forms --- */
+body.theme-vibrant .form-control {
+  border: 2px solid #E2E8F0;
+  border-radius: 12px;
+  font-size: 14px;
+}
+body.theme-vibrant .form-control:focus {
+  border-color: #F26B4E;
+  box-shadow: 0 0 0 3px rgba(242,107,78,0.15);
+}
+
+/* --- Page Banner --- */
+body.theme-vibrant .page-banner {
+  background: radial-gradient(ellipse at 30% 50%, #0E7C7B 0%, #0A5E5D 60%);
+}
+body.theme-vibrant .page-banner .page-banner-title {
+  color: #fff;
+  font-weight: 800;
+}
+body.theme-vibrant .page-banner .breadcrumb {
+  background: transparent;
+}
+body.theme-vibrant .page-banner .breadcrumb a {
+  color: #F4A261;
+}
+
+/* --- Sidebar --- */
+body.theme-vibrant .sidebar-widget {
+  background: #fff;
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+body.theme-vibrant .sidebar-widget-title h3 {
+  color: #0E7C7B;
+  font-weight: 800;
+  border-bottom: 2px solid #F26B4E;
+}
+body.theme-vibrant .sidebar-visit-box {
+  background: linear-gradient(135deg, #0E7C7B, #0A5E5D);
+  color: #fff;
+  border-radius: 16px;
+}
+body.theme-vibrant .sidebar-visit-box h4 {
+  color: #F4A261;
+  font-weight: 800;
+}
+
+/* --- Gallery --- */
+body.theme-vibrant .gallery-caption {
+  background: rgba(14,124,123,0.9);
+  color: #F4A261;
+  font-weight: 700;
+  border-radius: 0 0 16px 16px;
+}
+
+/* --- Pagination --- */
+body.theme-vibrant .pagination-wrap .btn-default {
+  border: 2px solid #E2E8F0;
+  color: #4A5568;
+  border-radius: 24px;
+  font-weight: 600;
+}
+body.theme-vibrant .pagination-wrap .btn-default:hover {
+  background: #F26B4E;
+  border-color: #F26B4E;
+  color: #fff;
+}
+
+/* --- Welcome Section --- */
+body.theme-vibrant .welcome-content {
+  line-height: 1.8;
+  font-size: 16px;
+}
+body.theme-vibrant .welcome-quote {
+  color: #0E7C7B;
+  font-weight: 600;
+  border-left: 4px solid #F26B4E;
+  padding-left: 20px;
+  font-style: italic;
+}
+
+/* --- Donation Section --- */
+body.theme-vibrant .giving-option-card {
+  background: #fff;
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+body.theme-vibrant .giving-option-card h3 {
+  color: #0E7C7B;
+  font-weight: 800;
+}
+
+/* --- Alerts --- */
+body.theme-vibrant .alert-success {
+  background: #C6F6D5;
+  border-color: #F26B4E;
+  color: #0E7C7B;
+  border-radius: 12px;
+}
+body.theme-vibrant .alert-danger {
+  background: #FED7D7;
+  border-color: #F26B4E;
+  color: #C53030;
+  border-radius: 12px;
+}
+
+/* --- Contact Info Cards --- */
+body.theme-vibrant .contact-info-card {
+  background: #fff;
+  border: none;
+  border-radius: 16px;
+  text-align: center;
+  padding: 30px 20px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  transition: all 0.3s ease;
+}
+body.theme-vibrant .contact-info-card:hover {
+  box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+  transform: translateY(-6px);
+}
+body.theme-vibrant .contact-info-card i {
+  color: #F26B4E;
+  font-size: 32px;
+}
+body.theme-vibrant .contact-info-card h4 {
+  color: #0E7C7B;
+  font-weight: 800;
+}
+
+/* --- Inner Heading --- */
+body.theme-vibrant .inner-heading h2 {
+  color: #0E7C7B;
+  font-weight: 800;
+}
+body.theme-vibrant .inner-heading .eyebrow {
+  color: #F26B4E;
+}
+
+/* --- Page Card --- */
+body.theme-vibrant .page-card {
+  background: #fff;
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+
+/* --- Post Content --- */
+body.theme-vibrant .post-page-header h2 {
+  color: #0E7C7B;
+  font-weight: 800;
+}
+body.theme-vibrant .post-page-header .eyebrow {
+  color: #F26B4E;
+}
+
+/* --- Visit Button --- */
+body.theme-vibrant .visit-btn {
+  background: #F26B4E;
+  border-color: #F26B4E;
+  color: #fff;
+  font-weight: 700;
+  border-radius: 24px;
+}
+body.theme-vibrant .visit-btn:hover {
+  background: #E85A3D;
+  border-color: #E85A3D;
+  color: #fff;
+}

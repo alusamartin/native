@@ -1,0 +1,17 @@
+# Local secrets — never commit
+/secrets/
+.env
+.env.*
+*.local.php
+
+# Local backups and archives
+/backups/
+/database/backups/
+*.zip
+*.tar.gz
+*.sql.gz
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+nbproject/private/

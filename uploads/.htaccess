@@ -1,0 +1,45 @@
+# Uploads folder — stored media only.
+#
+# Defence in depth: a file that slips past the upload checks must never run as
+# a script, whatever its name. Script extensions are refused outright; handlers
+# and types are stripped so a compound name (evil.php.jpg) cannot be mapped to a
+# script engine; directory listings, CGI and SSI stay off.
+#
+# Playback does not need a handler: Apache serves the stored mp3/mp4/jpg as
+# static files, exactly as before.
+
+Options -Indexes -ExecCGI -Includes
+
+# Refuse script/page extensions anywhere in the name — evil.php, evil.PHP,
+# evil.php.jpg, backup.phps, page.shtml — plus dotfiles such as .htaccess/.env.
+<IfModule mod_authz_core.c>
+    <FilesMatch "(?i)\.(php\d?|phtml|phar|pht|phps|shtml?|cgi|pl|py|rb|lua|sh|bash|asp|aspx|asmx|jsp|jspx|cfm|cfml|html?|xhtml|svg)(\.|$)">
+        Require all denied
+    </FilesMatch>
+    <FilesMatch "^\.">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    <FilesMatch "(?i)\.(php\d?|phtml|phar|pht|phps|shtml?|cgi|pl|py|rb|lua|sh|bash|asp|aspx|asmx|jsp|jspx|cfm|cfml|html?|xhtml|svg)(\.|$)">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+    <FilesMatch "^\.">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>
+
+# Drop any script handler or type inherited from the server. This covers the
+# unanchored names the rule above cannot see, such as photo.php.jpg.
+<IfModule mod_mime.c>
+    RemoveHandler .php .php3 .php4 .php5 .php6 .php7 .php8 .php9 .phtml .phar .pht .phps .shtml .shtm .cgi .pl .py .rb .lua .sh .bash .asp .aspx .asmx .jsp .jspx .cfm .cfml .html .htm .xhtml .svg
+    RemoveType .php .php3 .php4 .php5 .php6 .php7 .php8 .php9 .phtml .phar .pht .phps .shtml .shtm .cgi .pl .py .rb .lua .sh .bash .asp .aspx .asmx .jsp .jspx .cfm .cfml .html .htm .xhtml .svg
+    AddType text/plain .php .php3 .php4 .php5 .php6 .php7 .php8 .php9 .phtml .phar .pht .phps .shtml .shtm .cgi .pl .py .rb .lua .sh .bash .asp .aspx .asmx .jsp .jspx .cfm .cfml
+</IfModule>
+
+# Never let the browser second-guess the served type.
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+</IfModule>

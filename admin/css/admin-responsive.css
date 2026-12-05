@@ -1,0 +1,415 @@
+/* ==========================================================================
+   ADMIN — RESPONSIVE & TOUCH HARDENING
+   Loaded after admin-ui.css (and after style.css on the sign-in screens).
+   Nothing here changes the desktop look; it only makes phones, tablets and
+   touch-screen laptops behave.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Base guards
+   -------------------------------------------------------------------------- */
+html,
+body {
+  max-width: 100%;
+}
+
+body {
+  overflow-wrap: break-word;
+}
+
+img,
+svg,
+canvas,
+iframe,
+video {
+  max-width: 100%;
+}
+
+/* Charts and previews that carry a fixed px width in the legacy sheet shrink
+   instead of pushing the page sideways. */
+canvas {
+  height: auto;
+}
+
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+/* React on the first tap, but keep pinch-to-zoom working. */
+a,
+button,
+input,
+select,
+textarea,
+.btn,
+.as-btn {
+  touch-action: manipulation;
+}
+
+/* --------------------------------------------------------------------------
+   2. Data tables
+   admin/footer.php wraps every table.table in .as-table-scroll so it scrolls
+   sideways instead of squeezing columns or widening the page.
+   -------------------------------------------------------------------------- */
+.as-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  /* `auto` on both axes: a vertical drag over a table is handed to the page
+     scroller instead of being trapped by the wrapper. */
+  overflow-x: auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  /* Stop a sideways swipe from triggering back/forward, but let a vertical
+     swipe chain to the page so the table never traps scrolling. */
+  overscroll-behavior-x: contain;
+  touch-action: auto;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Native scrollbars
+   The page and every panel now use the browser's own scrollbars instead of the
+   thin niceScroll rail. They are wide enough to grab with a finger, respond to
+   a tap on the track (page up / page down) and momentum-scroll on touch.
+   -------------------------------------------------------------------------- */
+html,
+body,
+.left-side,
+.sticky-left-side,
+.as-table-scroll,
+.table-responsive,
+.as-card-body,
+textarea,
+.cke_contents {
+  scrollbar-color: #8b98ab #eef1f5;
+}
+
+::-webkit-scrollbar {
+  width: 13px;
+  height: 13px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eef1f5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8b98ab;
+  border: 3px solid #eef1f5;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  background: #6f7d92;
+}
+
+::-webkit-scrollbar-corner {
+  background: #eef1f5;
+}
+
+/* The dark sidebar needs a light rail on dark ground. The standard property
+   also covers Chromium 121+ / Firefox, where it overrides ::-webkit-*. */
+.left-side,
+.sticky-left-side {
+  scrollbar-color: rgba(255, 255, 255, .38) rgba(255, 255, 255, .07);
+}
+
+.left-side::-webkit-scrollbar-track,
+.sticky-left-side::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, .06);
+}
+
+.left-side::-webkit-scrollbar-thumb,
+.sticky-left-side::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, .32);
+  border-color: transparent;
+}
+
+.left-side::-webkit-scrollbar-thumb:hover,
+.left-side::-webkit-scrollbar-thumb:active,
+.sticky-left-side::-webkit-scrollbar-thumb:hover,
+.sticky-left-side::-webkit-scrollbar-thumb:active {
+  background: rgba(255, 255, 255, .5);
+}
+
+.as-table-scroll > .table {
+  margin-bottom: 0;
+}
+
+.as-table-scroll:focus-visible {
+  outline: 2px solid var(--as-gold, #c8a24a);
+  outline-offset: 2px;
+}
+
+@media (max-width: 991px) {
+  .as-table-scroll > .table {
+    min-width: 600px;
+  }
+
+  /* Same treatment for any table that was already given its own scroll box. */
+  .as-card-body[style*="overflow"] > .table,
+  .table-responsive > .table {
+    min-width: 600px;
+  }
+}
+
+/* Row action buttons stay usable on a touch screen. */
+@media (pointer: coarse), (any-pointer: coarse) {
+  .table .btn,
+  .table .btn-xs,
+  .table a.btn {
+    min-height: 36px;
+    min-width: 36px;
+    padding: 6px 10px;
+    line-height: 1.4;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Forms — stop iOS from zooming when a field is focused
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px), (pointer: coarse), (any-pointer: coarse) {
+  .as-input,
+  .form-control,
+  .form-control1,
+  .form-control_2,
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="search"],
+  input[type="number"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="date"],
+  input[type="datetime-local"],
+  input[type="month"],
+  input[type="time"],
+  select,
+  textarea,
+  /* The sign-in sheet uses its own selectors, which are more specific. */
+  .log-input input[type="text"],
+  .log-input input[type="password"],
+  .sign-in-form input[type="text"],
+  .sign-in-form input[type="password"] {
+    font-size: 16px;
+  }
+
+  .as-input,
+  .form-control,
+  .form-control1,
+  select {
+    min-height: 42px;
+  }
+}
+
+/* The dashboard's small filter boxes sit in a cramped card head; keep them
+   full-width rather than overflowing. */
+@media (max-width: 575px) {
+  .as-card-head {
+    flex-wrap: wrap;
+  }
+
+  .as-card-head form {
+    width: 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Touch targets
+   -------------------------------------------------------------------------- */
+@media (pointer: coarse), (any-pointer: coarse) {
+  .as-btn,
+  .btn {
+    min-height: 44px;
+  }
+
+  .as-btn-sm {
+    min-height: 40px;
+  }
+
+  .as-mobile-nav-btn,
+  .toggle-btn,
+  .as-drawer-close {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Menu rows in the off-canvas drawer. */
+  .sticky-left-side .custom-nav > li > a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .sticky-left-side .custom-nav .sub-menu-list > li > a {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+  }
+
+  .as-side-primary,
+  .as-side-secondary {
+    min-height: 44px;
+  }
+
+  /* Profile menu rows. */
+  .dropdown-menu.drp-mnu > li > a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Header / off-canvas drawer on notched screens
+   -------------------------------------------------------------------------- */
+@supports (padding: env(safe-area-inset-left)) {
+  .sticky-header .header-section {
+    padding-left: max(14px, env(safe-area-inset-left));
+    padding-right: max(14px, env(safe-area-inset-right));
+  }
+
+  .left-side,
+  .sticky-left-side {
+    padding-left: env(safe-area-inset-left);
+  }
+
+  .as-shell,
+  .as-page-head {
+    padding-left: max(18px, env(safe-area-inset-left));
+    padding-right: max(18px, env(safe-area-inset-right));
+  }
+}
+
+/* Keep the account dropdown inside the viewport on phones. */
+@media (max-width: 991px) {
+  .profile_details_drop .dropdown-menu.drp-mnu {
+    right: 0;
+    left: auto;
+    max-width: calc(100vw - 24px);
+  }
+
+  /* Tablets show the name and role beside the avatar. The legacy 45% width
+     wrapped them into a three-line column that spilled out of the 60px bar,
+     so make the chip a flex row that is only as wide as its text. */
+  .profile_details,
+  .profile_details ul li,
+  .profile_details_drop {
+    width: auto;
+  }
+
+  .profile_img {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: auto !important;
+    height: 44px;
+  }
+
+  .profile_img > span {
+    float: none;
+    flex: 0 0 auto;
+  }
+
+  .profile_img .user-name {
+    float: none;
+    width: auto;
+    max-width: 46vw;
+    height: auto;
+    margin-top: 0;
+  }
+
+  .profile_img .user-name p {
+    height: auto;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  /* The avatar rule `.profile_img span` is very broad: undo it on the role
+     label so it is a text line instead of a second 40x40 avatar. */
+  .profile_img .user-name p span {
+    float: none;
+    display: block;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .profile_img .lnr {
+    float: none;
+    flex: 0 0 auto;
+    margin: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Small-screen spacing
+   -------------------------------------------------------------------------- */
+@media (max-width: 575px) {
+  .graphs {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .as-shell {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .as-card-body {
+    padding: 14px;
+  }
+
+  .as-card-head {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .as-page-head h1 {
+    font-size: 22px;
+  }
+}
+
+/* Editors and media previews never stretch past their card. */
+.cke,
+.cke_inner,
+.cke_contents,
+.cke_wysiwyg_frame,
+.note-editor,
+.ql-container {
+  max-width: 100% !important;
+}
+
+.cke_wysiwyg_frame {
+  width: 100% !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Sign-in screen
+   -------------------------------------------------------------------------- */
+.sign-in-up {
+  min-height: 100vh;
+}
+
+.sign-in-wrapper .sign-in-form {
+  max-width: 100%;
+}
+
+/* The decorative strip under the card is fixed-width in the legacy sheet and
+   can hang past a phone. */
+@media (max-width: 767px) {
+  .signin:after {
+    display: none;
+  }
+
+  .sign-in-form {
+    width: auto;
+    margin: 1.5em 16px 3em;
+  }
+}

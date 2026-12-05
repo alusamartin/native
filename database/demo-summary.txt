@@ -1,0 +1,73 @@
+GRACE FELLOWSHIP CHURCH KENYA - DEMO SUMMARY
+Generated Thursday, 26 November 2026 16:32 (Africa/Nairobi)
+
+Public site : http://localhost/native/
+Admin       : http://localhost/native/admin/sign-in.php
+Logins      : all accounts use the password Grace@2026
+              admin     System Administrator
+              office    Church Administrator
+              finance   Finance Officer / Treasurer
+              pastor    Senior Pastor
+              secretary Church Secretary
+              ministry  Ministry Leader
+              media     Media & Communications
+              usher     Ushering & Counting
+
+ROLES & PEOPLE
+  System Administrator          1 people  30 rights  (super_admin)
+  Church Administrator          1 people  21 rights  (church_administrator)
+  Church Secretary              1 people   8 rights  (church_secretary)
+  Finance Officer / Treasurer   1 people   9 rights  (finance_officer)
+  Media & Communications        1 people   7 rights  (media_team)
+  Ministry Leader               1 people   6 rights  (ministry_leader)
+  Senior Pastor                 1 people  11 rights  (senior_pastor)
+  Ushering & Counting           1 people   2 rights  (ushering)
+
+SEEDED ROWS
+  excos                    6
+  ministries               7
+  ministry_joins           4
+  sermons                  6
+  events                   7
+  event_registrations      5
+  gallery                  11
+  news                     6
+  prayer_requests          7
+  testimonies              4
+  connect_requests         5
+  contact_messages         5
+  newsletter_subscribers   8
+  pledges                  9
+  giving_transactions      35
+  giving_imports           3
+  giving_audit             14
+  site_content             106
+
+GIVING - NOVEMBER 2026
+  Received (excluding excluded lines)  KES 258,500.00
+  Money out (charges, withdrawals)    KES 1,250.00
+  Waiting for review                   KES 22,860.00  (4 lines)
+  Excluded as a duplicate             KES 5,000.00
+GIVING - OCTOBER 2026
+  Received                             KES 75,500.00
+  Change on last month                 242.4%
+
+PLEDGES
+  Promised this month                 KES 74,500.00
+  Confirmed to date                   KES 26,500.00
+  Still open (all months)             KES 47,000.00
+
+SERVICE OFFERINGS (cash posted, mobile declared in the notes)
+  Sheets                              4
+  Cash posted                         KES 44,500.00
+  Mobile declared                     KES 63,500.00
+
+STATEMENT FILES in database/demo-statements/
+  01-mpesa-paybill.csv     imported (12 lines, KES 63,500.00)
+  02-equity-bank.csv       imported (7 lines, in KES 115,500.00, out KES 1,250.00)
+  03-kcb-bank.csv          imported last month (5 lines, KES 75,500.00)
+  04-resubmit-mpesa-paybill.csv  identical to 01 - upload to prove duplicates are caught
+  05-new-mpesa-batch.csv   NOT imported - 6 fresh lines, KES 24,300.00, upload to add real money
+  06-bank-statement-paste.txt    NOT imported - paste into the import screen
+
+Re-running the seed resets all of the above to these figures.

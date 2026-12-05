@@ -1,0 +1,390 @@
+/* ============================================
+   MINIMAL THEME — Clean, Airy, Editorial
+   Light grey #F7F8FA bg + deep indigo #1A2740 + sharp blue #2B6CB0
+   System sans-serif, strong type contrast, thin borders
+   ============================================ */
+
+body.theme-minimal {
+  background-color: #F7F8FA;
+  color: #2D3748;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* --- Header --- */
+body.theme-minimal .site-header .topbar {
+  background: #1A2740;
+}
+body.theme-minimal .site-header .topbar .topbar-contact li a,
+body.theme-minimal .site-header .topbar .topbar-contact li {
+  color: #A0AEC0;
+}
+body.theme-minimal .site-header .topbar .topbar-contact li i {
+  color: #2B6CB0;
+}
+body.theme-minimal .site-header .topbar .btn-gold {
+  background: transparent;
+  color: #2B6CB0;
+  border: 1px solid #2B6CB0;
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+/* --- Navigation --- */
+body.theme-minimal .site-header .main-menu-wrapper {
+  background: #fff;
+  border-bottom: 1px solid #E2E8F0;
+}
+body.theme-minimal .site-header .logo .logo-text {
+  color: #1A2740;
+  font-weight: 800;
+  font-size: 20px;
+}
+body.theme-minimal .site-header .navigation .sf-menu > li > a {
+  color: #4A5568;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+body.theme-minimal .site-header .navigation .sf-menu > li > a:hover,
+body.theme-minimal .site-header .navigation .sf-menu > li.active > a {
+  color: #2B6CB0;
+}
+
+/* --- Hero --- */
+body.theme-minimal .site-hero {
+  background: #1A2740;
+  text-align: center;
+}
+body.theme-minimal .site-hero .hero-eyebrow {
+  color: #2B6CB0;
+  font-weight: 700;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+body.theme-minimal .site-hero .hero-title {
+  color: #fff;
+  font-weight: 800;
+}
+body.theme-minimal .site-hero .hero-sub {
+  color: #A0AEC0;
+}
+body.theme-minimal .site-hero .hero-chip {
+  background: rgba(43,108,176,0.15);
+  color: #2B6CB0;
+  border: 1px solid rgba(43,108,176,0.3);
+  border-radius: 4px;
+}
+
+/* --- Buttons --- */
+body.theme-minimal .btn-gold {
+  background: #2B6CB0;
+  color: #fff;
+  font-weight: 600;
+  border: 1px solid #2B6CB0;
+  border-radius: 4px;
+  padding: 10px 28px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 12px;
+  transition: all 0.2s ease;
+}
+body.theme-minimal .btn-gold:hover {
+  background: #1A2740;
+  border-color: #1A2740;
+}
+body.theme-minimal .btn-primary {
+  background: #1A2740;
+  border-color: #1A2740;
+  font-weight: 600;
+  border-radius: 4px;
+}
+body.theme-minimal .btn-primary:hover {
+  background: #2B6CB0;
+  border-color: #2B6CB0;
+}
+
+/* --- Service Strip --- */
+body.theme-minimal .service-strip {
+  background: #fff;
+  border-bottom: 1px solid #E2E8F0;
+}
+body.theme-minimal .service-strip .service-item .day {
+  color: #1A2740;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+body.theme-minimal .service-strip .service-item .time {
+  color: #2D3748;
+  font-weight: 600;
+}
+body.theme-minimal .service-strip .service-item .service-name {
+  color: #718096;
+}
+body.theme-minimal .service-strip .service-item i {
+  color: #2B6CB0;
+}
+
+/* --- Section Headings --- */
+body.theme-minimal .section-heading .eyebrow {
+  color: #2B6CB0;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+body.theme-minimal .section-heading h2 {
+  color: #1A2740;
+  font-weight: 800;
+}
+body.theme-minimal .section-heading .heading-rule {
+  background: #2B6CB0;
+}
+
+/* --- Cards --- */
+body.theme-minimal .about-card {
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+body.theme-minimal .about-card:hover {
+  box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+  border-color: #CBD5E0;
+}
+body.theme-minimal .about-card .icon {
+  color: #2B6CB0;
+}
+body.theme-minimal .about-card h3 {
+  color: #1A2740;
+  font-weight: 700;
+}
+body.theme-minimal .about-card .more {
+  color: #2B6CB0;
+  font-weight: 700;
+}
+
+/* --- Event Cards --- */
+body.theme-minimal .event-card {
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+}
+body.theme-minimal .event-card .event-date-box {
+  background: #1A2740;
+  color: #2B6CB0;
+  border-radius: 6px 6px 0 0;
+}
+body.theme-minimal .event-card .event-card-body h4 a {
+  color: #1A2740;
+  font-weight: 700;
+}
+body.theme-minimal .event-card .details {
+  color: #2B6CB0;
+  font-weight: 700;
+}
+
+/* --- News Cards --- */
+body.theme-minimal .news-card {
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+}
+body.theme-minimal .news-card .news-body h4 a {
+  color: #1A2740;
+  font-weight: 700;
+}
+body.theme-minimal .news-card .news-date {
+  background: #1A2740;
+  color: #2B6CB0;
+  border-radius: 4px;
+}
+body.theme-minimal .news-card .read-more {
+  color: #2B6CB0;
+  font-weight: 700;
+}
+
+/* --- Footer --- */
+body.theme-minimal .site-footer {
+  background: #1A2740;
+  color: #A0AEC0;
+}
+body.theme-minimal .site-footer .footer-widget-title {
+  color: #2B6CB0;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(43,108,176,0.3);
+  padding-bottom: 10px;
+}
+body.theme-minimal .site-footer a {
+  color: #A0AEC0;
+}
+body.theme-minimal .site-footer a:hover {
+  color: #2B6CB0;
+}
+body.theme-minimal .site-footer-bottom {
+  background: #15202E;
+  color: #A0AEC0;
+}
+
+/* --- Forms --- */
+body.theme-minimal .form-control {
+  border: 1px solid #E2E8F0;
+  border-radius: 4px;
+  font-size: 14px;
+}
+body.theme-minimal .form-control:focus {
+  border-color: #2B6CB0;
+  box-shadow: 0 0 0 2px rgba(43,108,176,0.1);
+}
+
+/* --- Page Banner --- */
+body.theme-minimal .page-banner {
+  background: #1A2740;
+}
+body.theme-minimal .page-banner .page-banner-title {
+  color: #fff;
+  font-weight: 800;
+}
+body.theme-minimal .page-banner .breadcrumb {
+  background: transparent;
+}
+body.theme-minimal .page-banner .breadcrumb a {
+  color: #2B6CB0;
+}
+
+/* --- Sidebar --- */
+body.theme-minimal .sidebar-widget {
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+}
+body.theme-minimal .sidebar-widget-title h3 {
+  color: #1A2740;
+  font-weight: 700;
+  border-bottom: 1px solid #E2E8F0;
+}
+body.theme-minimal .sidebar-visit-box {
+  background: #1A2740;
+  color: #fff;
+  border-radius: 6px;
+}
+body.theme-minimal .sidebar-visit-box h4 {
+  color: #2B6CB0;
+  font-weight: 700;
+}
+
+/* --- Gallery --- */
+body.theme-minimal .gallery-caption {
+  background: rgba(26,39,64,0.9);
+  color: #2B6CB0;
+  font-weight: 600;
+  border-radius: 0 0 6px 6px;
+}
+
+/* --- Pagination --- */
+body.theme-minimal .pagination-wrap .btn-default {
+  border: 1px solid #E2E8F0;
+  color: #4A5568;
+  border-radius: 4px;
+  font-weight: 600;
+}
+body.theme-minimal .pagination-wrap .btn-default:hover {
+  background: #1A2740;
+  border-color: #1A2740;
+  color: #fff;
+}
+
+/* --- Welcome Section --- */
+body.theme-minimal .welcome-content {
+  line-height: 1.8;
+  font-size: 16px;
+}
+body.theme-minimal .welcome-quote {
+  color: #1A2740;
+  font-weight: 600;
+  border-left: 3px solid #2B6CB0;
+  padding-left: 20px;
+  font-style: italic;
+}
+
+/* --- Donation Section --- */
+body.theme-minimal .giving-option-card {
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+}
+body.theme-minimal .giving-option-card h3 {
+  color: #1A2740;
+  font-weight: 700;
+}
+
+/* --- Alerts --- */
+body.theme-minimal .alert-success {
+  background: #F0FFF4;
+  border-color: #2B6CB0;
+  color: #1A2740;
+  border-radius: 4px;
+}
+body.theme-minimal .alert-danger {
+  background: #FFF5F5;
+  border-color: #E53E3E;
+  color: #C53030;
+  border-radius: 4px;
+}
+
+/* --- Contact Info Cards --- */
+body.theme-minimal .contact-info-card {
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+  text-align: center;
+  padding: 30px 20px;
+}
+body.theme-minimal .contact-info-card i {
+  color: #2B6CB0;
+  font-size: 32px;
+}
+body.theme-minimal .contact-info-card h4 {
+  color: #1A2740;
+  font-weight: 700;
+}
+
+/* --- Inner Heading --- */
+body.theme-minimal .inner-heading h2 {
+  color: #1A2740;
+  font-weight: 800;
+}
+body.theme-minimal .inner-heading .eyebrow {
+  color: #2B6CB0;
+}
+
+/* --- Page Card --- */
+body.theme-minimal .page-card {
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+}
+
+/* --- Post Content --- */
+body.theme-minimal .post-page-header h2 {
+  color: #1A2740;
+  font-weight: 800;
+}
+body.theme-minimal .post-page-header .eyebrow {
+  color: #2B6CB0;
+}
+
+/* --- Visit Button --- */
+body.theme-minimal .visit-btn {
+  background: transparent;
+  border: 1px solid #2B6CB0;
+  color: #2B6CB0;
+  font-weight: 600;
+  border-radius: 4px;
+}
+body.theme-minimal .visit-btn:hover {
+  background: #2B6CB0;
+  border-color: #2B6CB0;
+  color: #fff;
+}

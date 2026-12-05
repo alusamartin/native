@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Grace Fellowship Church — Website &amp; Admin System: User Guide</title>
+<style>
+  @page { size: A4; margin: 15mm 15mm 17mm; }
+
+  :root {
+    --ink: #101828;
+    --body: #344054;
+    --muted: #667085;
+    --line: #e4e7ec;
+    --teal: #0e7c7b;
+    --teal-dark: #0b5f5e;
+    --teal-soft: #ecfdf5;
+    --coral: #f0705a;
+    --navy: #0b1a2b;
+    --amber-soft: #fffaeb;
+    --amber-line: #fec84b;
+    --amber-ink: #93370d;
+    --red-soft: #fef3f2;
+    --red-line: #fda29b;
+    --red-ink: #912018;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Calibri, Arial, sans-serif;
+    color: var(--body);
+    font-size: 10.4pt;
+    line-height: 1.55;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  p { margin: 0 0 9px; }
+  strong { color: var(--ink); }
+  a { color: var(--teal); text-decoration: none; }
+  code {
+    font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+    font-size: 9pt;
+    background: #f2f4f7;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 1px 4px;
+    color: #344054;
+  }
+
+  /* ---------- cover ---------- */
+  .cover {
+    height: 262mm;
+    background: #0b1a2b;
+    color: #fff;
+    padding: 26mm 20mm;
+    margin: -15mm -15mm 0;
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::after {
+    content: "";
+    position: absolute;
+    left: -40mm; bottom: -60mm;
+    width: 190mm; height: 190mm;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(14,124,123,.55) 0%, rgba(14,124,123,0) 65%);
+  }
+  .cover .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12pt; letter-spacing: .16em; text-transform: uppercase;
+    color: #d0d5dd; margin-bottom: 40mm;
+  }
+  .cover .brand .dot {
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 2px solid var(--coral); color: var(--coral);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 12pt;
+  }
+  .cover .kicker {
+    color: var(--coral); font-size: 10pt; letter-spacing: .22em;
+    text-transform: uppercase; margin-bottom: 6mm; font-weight: 600;
+  }
+  .cover h1 {
+    font-size: 34pt; line-height: 1.1; margin: 0 0 8mm;
+    font-weight: 700; letter-spacing: -.01em;
+  }
+  .cover .lede {
+    font-size: 12pt; color: #d0d5dd; max-width: 140mm; line-height: 1.6;
+  }
+  .cover .meta {
+    position: absolute; left: 20mm; bottom: 24mm; right: 20mm;
+    border-top: 1px solid rgba(255,255,255,.18);
+    padding-top: 6mm;
+    display: flex; justify-content: space-between; gap: 10mm;
+    font-size: 9pt; color: #98a2b3;
+  }
+  .cover .meta b { display: block; color: #fff; font-size: 10pt; font-weight: 600; }
+
+  /* ---------- contents ---------- */
+  .contents { page-break-after: always; }
+  .contents h2 {
+    font-size: 18pt; margin: 0 0 6mm; color: var(--ink);
+    border: 0;
+  }
+  .toc { list-style: none; margin: 0; padding: 0; }
+  .toc > li {
+    border-bottom: 1px solid var(--line);
+    padding: 3.2mm 0;
+    display: flex; gap: 6mm; align-items: baseline;
+  }
+  .toc .num {
+    color: var(--teal); font-weight: 700; font-size: 11pt;
+    min-width: 9mm;
+  }
+  .toc .label { font-weight: 600; color: var(--ink); font-size: 11pt; }
+  .toc .desc { color: var(--muted); font-size: 9pt; }
+
+  /* ---------- sections ---------- */
+  h1.section {
+    font-size: 20pt;
+    color: var(--ink);
+    margin: 0 0 3mm;
+    padding-bottom: 3mm;
+    border-bottom: 2px solid var(--teal);
+    page-break-before: always;
+  }
+  h1.section .n {
+    color: var(--teal);
+    margin-right: 3mm;
+  }
+  .section-lede {
+    font-size: 11pt;
+    color: var(--muted);
+    margin: 4mm 0 7mm;
+    line-height: 1.6;
+  }
+  h2 {
+    font-size: 12.5pt;
+    color: var(--ink);
+    margin: 8mm 0 2.5mm;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 10.5pt;
+    color: var(--teal-dark);
+    margin: 5mm 0 1.5mm;
+    page-break-after: avoid;
+  }
+
+  ul, ol { margin: 0 0 9px; padding-left: 5.5mm; }
+  li { margin-bottom: 2.2px; }
+
+  /* ---------- figures ---------- */
+  figure {
+    margin: 3mm 0 6mm;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    overflow: hidden;
+    page-break-inside: avoid;
+    background: #fff;
+  }
+  figure .shot { position: relative; }
+  figure img { width: 100%; display: block; }
+  figcaption {
+    font-size: 8.6pt;
+    color: var(--muted);
+    background: #f9fafb;
+    border-top: 1px solid var(--line);
+    padding: 2.5mm 3.5mm;
+    line-height: 1.45;
+  }
+  figcaption b { color: var(--ink); }
+  .num-badge {
+    display: inline-block;
+    background: var(--teal); color: #fff;
+    font-size: 8pt; font-weight: 700;
+    border-radius: 3px; padding: 0 5px; margin-right: 4px;
+  }
+
+  /* mask over the live TOTP secret in the setup screenshot */
+  .secret-mask {
+    position: absolute;
+    left: 30.5%; top: 31.4%; width: 37.2%; height: 25.4%;
+    background: #f9fafb;
+    border: 1px dashed #b9c0cc;
+    border-radius: 4px;
+    color: #667085;
+    font-size: 8.5pt;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 0 4mm;
+  }
+
+  /* ---------- callouts ---------- */
+  .note, .warn, .danger {
+    border-radius: 5px;
+    padding: 3mm 4mm;
+    margin: 3mm 0 6mm;
+    font-size: 9.6pt;
+    page-break-inside: avoid;
+  }
+  .note { background: var(--teal-soft); border-left: 3px solid var(--teal); }
+  .warn { background: var(--amber-soft); border-left: 3px solid var(--amber-line); color: var(--amber-ink); }
+  .danger { background: var(--red-soft); border-left: 3px solid var(--red-line); color: var(--red-ink); }
+  .note b, .warn b, .danger b { color: inherit; }
+
+  /* ---------- tables ---------- */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9pt;
+    margin: 3mm 0 6mm;
+    page-break-inside: avoid;
+  }
+  thead th {
+    background: #f2f4f7;
+    color: var(--ink);
+    text-align: left;
+    font-weight: 600;
+    padding: 2.2mm 2.5mm;
+    border-bottom: 1px solid #d0d5dd;
+    font-size: 8.8pt;
+  }
+  tbody td {
+    padding: 2.2mm 2.5mm;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.yes { color: #067647; font-weight: 600; }
+  td.no { color: #b42318; }
+  .tbl-note { font-size: 8.4pt; color: var(--muted); margin: -3mm 0 6mm; }
+
+  /* ---------- steps ---------- */
+  ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+  ol.steps > li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 9mm;
+    margin-bottom: 3.2mm;
+    page-break-inside: avoid;
+  }
+  ol.steps > li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: 0.2mm;
+    width: 6mm; height: 6mm; border-radius: 50%;
+    background: var(--teal); color: #fff;
+    font-size: 8.5pt; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ---------- misc ---------- */
+  .cols { display: flex; gap: 6mm; }
+  .cols > div { flex: 1; }
+  .kpi-row { display: flex; gap: 3mm; margin: 3mm 0 6mm; }
+  .kpi {
+    flex: 1; border: 1px solid var(--line); border-radius: 5px;
+    padding: 3mm; background: #fff;
+  }
+  .kpi .t { font-size: 8pt; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .kpi .v { font-size: 14pt; font-weight: 700; color: var(--ink); margin-top: 1mm; }
+  .kpi .s { font-size: 8pt; color: var(--muted); }
+  .end {
+    margin-top: 10mm; padding-top: 4mm; border-top: 1px solid var(--line);
+    font-size: 8.6pt; color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================ COVER ============================ -->
+<div class="cover">
+  <div class="brand"><span class="dot">&#10013;</span> Grace Fellowship Church &middot; Kenya</div>
+  <div class="kicker">Operations Manual</div>
+  <h1>Website &amp; Admin System<br>User Guide</h1>
+  <p class="lede">
+    Everything the church office needs to run the website, the inbox, the giving
+    books and the staff accounts &mdash; with a picture of every screen and the
+    exact order in which to use it.
+  </p>
+  <div class="meta">
+    <div><b>Version</b>1.0 &middot; December 2026</div>
+    <div><b>Applies to</b>Grace Fellowship Church Kenya installation</div>
+    <div><b>Audience</b>Office staff, treasurer, pastors, system administrator</div>
+  </div>
+</div>
+
+<!-- ============================ CONTENTS ============================ -->
+<div class="contents">
+  <h2>What is in this guide</h2>
+  <ul class="toc">
+    <li><span class="num">1</span><span><span class="label">The system at a glance</span><br><span class="desc">The two faces of the system, who does what, and the rules it enforces for you.</span></span></li>
+    <li><span class="num">2</span><span><span class="label">What visitors see</span><br><span class="desc">The public website &mdash; the pages your office keeps up to date.</span></span></li>
+    <li><span class="num">3</span><span><span class="label">Signing in and two-step verification</span><br><span class="desc">Password, authenticator code, the security page, and what happens when a code is wrong.</span></span></li>
+    <li><span class="num">4</span><span><span class="label">Finding your way around</span><br><span class="desc">The dashboard, the menu, and the &ldquo;Not your desk&rdquo; page.</span></span></li>
+    <li><span class="num">5</span><span><span class="label">Keeping the website current</span><br><span class="desc">Page copy, news, events, sermons, photos, leadership and ministries.</span></span></li>
+    <li><span class="num">6</span><span><span class="label">The church office inbox</span><br><span class="desc">Messages, prayer, testimonies, next steps, newsletter and SMS.</span></span></li>
+    <li><span class="num">7</span><span><span class="label">The giving books</span><br><span class="desc">One ledger for cash, M-Pesa and bank &mdash; offering sheet, imports, corrections, pledges, report.</span></span></li>
+    <li><span class="num">8</span><span><span class="label">People, roles and the audit trail</span><br><span class="desc">Staff accounts, rights, confirmation prompts and the accountability log.</span></span></li>
+    <li><span class="num">9</span><span><span class="label">Billing: quoting church website work</span><br><span class="desc">The four packages, a quotation from first call to PDF, and the invoice and receipt that follow.</span></span></li>
+    <li><span class="num">10</span><span><span class="label">Everyday routines and troubleshooting</span><br><span class="desc">Daily, weekly and monthly checklists, plus fixes for the usual problems.</span></span></li>
+    <li><span class="num">A</span><span><span class="label">Reference</span><br><span class="desc">Who can do what, demo accounts, and the operator commands.</span></span></li>
+  </ul>
+
+  <div class="note" style="margin-top:9mm">
+    <b>How to read this guide.</b> Sections 1&ndash;2 explain the system and what the public
+    sees. Sections 3&ndash;8 follow the order the office actually works in, and every screen
+    has a numbered picture. Section 9 is the quote desk for website work done for other
+    churches. Section 10 and the appendix are for day-to-day reference &mdash; print those
+    pages and keep them by the desk.
+  </div>
+</div>
+
+<!-- ============================ 1 ============================ -->
+<h1 class="section"><span class="n">1</span>The system at a glance</h1>
+<p class="section-lede">
+  One installation runs two things that share the same data: the public church
+  website, and a private admin panel where the office edits it. Nothing is typed
+  twice &mdash; a sermon published in the panel appears on the website, and a gift
+  reported on the giving page lands in the church ledger.
+</p>
+
+<h2>Two faces, one database</h2>
+<div class="cols">
+  <div>
+    <h3>The public website</h3>
+    <p>
+      <code>/</code> &mdash; what the congregation and visitors see: home page, about,
+      sermons, events, ministries, news, gallery, prayer, giving and contact. Every
+      heading, paragraph and photo on it is editable from the admin panel.
+    </p>
+  </div>
+  <div>
+    <h3>The admin panel</h3>
+    <p>
+      <code>/admin/</code> &mdash; the private office. It holds the content editor, the
+      inbox, the giving books, staff accounts, roles and the audit trail. It is
+      closed to anyone without an account, and each account sees only its own desk.
+    </p>
+  </div>
+</div>
+
+<h2>Who does what</h2>
+<p>
+  Each person has one account and one role. The role decides both the menu they see
+  and every screen the system will open for them &mdash; typing a forbidden address by
+  hand does not work.
+</p>
+<table>
+  <thead>
+    <tr><th style="width:32%">Role</th><th style="width:30%">Who it is for</th><th>What it unlocks</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><b>System Administrator</b></td><td>The person who keeps the system itself</td><td>Everything, including staff accounts, roles and the audit trail. Locked so the church cannot lock itself out.</td></tr>
+    <tr><td><b>Church Administrator</b></td><td>Runs the office</td><td>Website, events, people, settings, staff accounts, pledge follow-up, client quotes.</td></tr>
+    <tr><td><b>Finance Officer / Treasurer</b></td><td>Owns the books</td><td>Offerings, statement imports, ledger, corrections, export, pledges, monthly report.</td></tr>
+    <tr><td><b>Senior Pastor</b></td><td>Preaching, care, oversight</td><td>Sermons, events, prayer, testimonies, next steps, messages, giving report (read only).</td></tr>
+    <tr><td><b>Church Secretary</b></td><td>Front desk</td><td>Messages, next steps, prayer, newsletter, pledge follow-up, RSVPs.</td></tr>
+    <tr><td><b>Media &amp; Communications</b></td><td>Sermons, news, photos, site copy</td><td>Content and the media library. No giving, no settings, no staff accounts.</td></tr>
+    <tr><td><b>Ministry Leader</b></td><td>One ministry</td><td>Ministry pages, join requests, RSVPs for events.</td></tr>
+    <tr><td><b>Ushering &amp; Counting</b></td><td>Sunday counting team</td><td>The service offering sheet only.</td></tr>
+  </tbody>
+</table>
+<p class="tbl-note">The full 32-right matrix is in Appendix A.</p>
+
+<h2>Four rules the system enforces for you</h2>
+<ol class="steps">
+  <li><b>Every desk is separate.</b> A screen outside your role returns &ldquo;Not your desk&rdquo; rather than opening. The same check covers the save and delete behind every form, so a hidden button cannot be used by posting to its address.</li>
+  <li><b>Nobody can promote themselves.</b> A role change is refused if it would grant a right the person making it does not hold, and only a System Administrator may edit roles at all.</li>
+  <li><b>The church cannot be locked out.</b> The System Administrator role is locked, and the last active System Administrator cannot be deleted, demoted or switched off.</li>
+  <li><b>Every change has a name against it.</b> Sign-ins, two-step enrolment, wrong codes, role changes, staff-account changes, giving corrections and export downloads are written to an append-only audit trail that cannot be edited or deleted from the panel.</li>
+</ol>
+
+<div class="note">
+  <b>Two-step verification is on for the System Administrator.</b> A password alone does
+  not open the panel: a six-digit code from an authenticator app is also required, and
+  changing rights or staff accounts asks for the password plus a fresh code. Section 3
+  walks through it.
+</div>
+
+<!-- ============================ 2 ============================ -->
+<h1 class="section"><span class="n">2</span>What visitors see</h1>
+<p class="section-lede">
+  Before touching the admin, it helps to know what you are maintaining. The public
+  site is what the office edits; every picture below is a page you can change without
+  writing any code.
+</p>
+
+<figure>
+  <div class="shot"><img src="../demo-shots/25-public-home.png" alt="Church home page"></div>
+  <figcaption><span class="num-badge">2.1</span><b>Home page.</b> Hero headline, welcome text, service times, the next events and the latest news. Each block is edited on <b>Page content &rarr; Home page &amp; footer</b>.</figcaption>
+</figure>
+
+<div class="cols">
+  <div>
+    <figure>
+      <div class="shot"><img src="../demo-shots/22-public-events.png" alt="Events page"></div>
+      <figcaption><span class="num-badge">2.2</span><b>Events.</b> Upcoming events soonest first, past events after them. Published from <b>Events</b> in the admin.</figcaption>
+    </figure>
+  </div>
+  <div>
+    <figure>
+      <div class="shot"><img src="../demo-shots/23-public-sermons.png" alt="Sermons page"></div>
+      <figcaption><span class="num-badge">2.3</span><b>Sermons.</b> Only published sermons appear; drafts stay in the admin until you publish them.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<div class="cols">
+  <div>
+    <figure>
+      <div class="shot"><img src="../demo-shots/24-public-giving.png" alt="Giving page"></div>
+      <figcaption><span class="num-badge">2.4</span><b>Giving.</b> Shows the church&rsquo;s own paybill, account and till, all taken from <b>Site settings</b>. A visitor can also report a gift they already sent, which lands in the ledger for review.</figcaption>
+    </figure>
+  </div>
+  <div>
+    <figure>
+      <div class="shot"><img src="../demo-shots/26-public-ministries.png" alt="Ministries page"></div>
+      <figcaption><span class="num-badge">2.5</span><b>Ministries.</b> One card per ministry and home group, with a detail page carrying the leader, meeting day, venue and join form.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<div class="note">
+  <b>The website is never edited in code.</b> Headings, paragraphs, photos, service
+  times, contacts, social links and the colour theme are all fields in the panel.
+  If a page looks wrong, the fix is almost always in <b>Page content</b> or
+  <b>Site settings</b> &mdash; not in a file.
+</div>
+
+<!-- ============================ 3 ============================ -->
+<h1 class="section"><span class="n">3</span>Signing in and two-step verification</h1>
+<p class="section-lede">
+  The panel opens with a password and, for the System Administrator (and anyone who
+  has turned it on), a six-digit code from an authenticator app such as Google
+  Authenticator, Microsoft Authenticator, 1Password or Authy.
+</p>
+
+<h2>3.1 &nbsp;Open the sign-in page</h2>
+<p>
+  Go to <code>http://localhost/native/admin/sign-in.php</code> &mdash; or open the church
+  website and choose <b>Admin</b> in the footer. Enter your username and password.
+</p>
+
+<figure>
+  <div class="shot"><img src="../demo-shots/01-sign-in.png" alt="Admin sign-in form"></div>
+  <figcaption><span class="num-badge">3.1</span><b>The sign-in form.</b> A wrong password and a switched-off account give the same message, so the form never confirms which usernames exist.</figcaption>
+</figure>
+
+<h2>3.2 &nbsp;First sign-in: set up the authenticator</h2>
+<p>
+  A System Administrator who has not enrolled yet is sent straight to the setup page
+  after the password. The panel is still locked at this point &mdash; no admin session
+  exists until the code below is confirmed.
+</p>
+<ol class="steps">
+  <li>Install an authenticator app on the phone you will keep.</li>
+  <li>On the setup page, either tap <b>Open in an authenticator app</b> or type the setup key shown into the app.</li>
+  <li>The app starts showing a new six-digit code every 30 seconds. Type the current one into <b>Authenticator code</b>.</li>
+  <li>Press <b>Turn on and continue</b>. You land on the dashboard and the key is never shown again.</li>
+</ol>
+
+<figure>
+  <div class="shot">
+    <img src="../demo-shots/02-forced-setup.png" alt="Two-step setup page">
+    <div class="secret-mask">Setup key and setup link hidden in this guide</div>
+  </div>
+  <figcaption><span class="num-badge">3.2</span><b>Setup, shown only once.</b> The key is printed in groups of four for accurate typing. In this guide the key itself is masked &mdash; on your own screen it is visible and must be kept private.</figcaption>
+</figure>
+
+<div class="warn">
+  <b>Treat the setup key like a spare key to the office.</b> Anyone holding it can
+  generate valid codes. Do not photograph it, email it or paste it into a shared
+  document. If it may have been seen, ask an operator to reset it
+  (<code>php database/reset-mfa.php &lt;username&gt;</code>) and enrol the phone again.
+</div>
+
+<h2>3.3 &nbsp;Every later sign-in: enter the code</h2>
+<p>
+  After the password, the panel asks for the current six-digit code. The same code
+  cannot be used twice &mdash; a code that has already signed in is refused, so a
+  shoulder-surfed number is of no use later.
+</p>
+
+<figure>
+  <div class="shot"><img src="../demo-shots/05-code-required.png" alt="Authenticator code prompt"></div>
+  <figcaption><span class="num-badge">3.3</span><b>The second step.</b> The name on the screen is the account being signed in, so it is obvious which phone to reach for.</figcaption>
+</figure>
+
+<h2>3.4 &nbsp;When a code is wrong</h2>
+<p>
+  A wrong code keeps you on the page with a plain message and records the failure in
+  the audit trail against your account. Five wrong codes inside 15 minutes lock code
+  checks for 15 minutes; the lock applies to the account, not the browser, so opening
+  a new window does not reset it.
+</p>
+
+<figure>
+  <div class="shot"><img src="../demo-shots/06-wrong-code-rejected.png" alt="Wrong code rejected"></div>
+  <figcaption><span class="num-badge">3.4</span><b>Rejected code.</b> Nothing about the account or the challenge is lost &mdash; wait for the next code in the app and try again.</figcaption>
+</figure>
+
+<h2>3.5 &nbsp;Your security page</h2>
+<p>
+  Open the account menu in the top-right corner and choose <b>Two-step verification</b>.
+  It shows whether the account is protected, since when, and how an operator resets a
+  lost phone. An account that is not enrolled yet can turn it on from here by entering
+  the current password and one code.
+</p>
+
+<figure>
+  <div class="shot"><img src="../demo-shots/04-security-on.png" alt="Two-step verification page"></div>
+  <figcaption><span class="num-badge">3.5</span><b>Two-step verification, switched on.</b> The reset command at the bottom is for the person who runs the server, not for everyday use.</figcaption>
+</figure>
+
+<h2>3.6 &nbsp;Signing out</h2>
+<p>
+  Choose <b>Log out</b> at the bottom of the menu &mdash; always on a shared or office
+  computer. The session ends immediately; the next visitor sees the sign-in form.
+</p>
+
+<div class="danger">
+  <b>Lost the phone, or left it at home?</b> There is no self-service bypass by design.
+  An operator runs <code>php database/reset-mfa.php &lt;username&gt;</code> on the server.
+  That clears the authenticator, signs that account out everywhere and writes
+  <code>auth.mfa_reset</code> to the audit trail. Sign in with the password, then enrol
+  the new phone on the setup page.
+</div>
+
+<!-- ============================ 4 ============================ -->
+<h1 class="section"><span class="n">4</span>Finding your way around</h1>
+<p class="section-lede">
+  The panel is one page with a menu down the left and a working area on the right.
+  Everything below the menu on the dashboard is a shortcut, so most days begin and
+  end there.
+</p>
+
+<h2>4.1 &nbsp;The dashboard</h2>
+<p>
+  The dashboard answers one question: what is waiting for me today? Each item counts
+  only records that genuinely need a person &mdash; a new message, a visit plan, a
+  prayer request, a testimony awaiting approval, a next-step request, money in the
+  review queue, or an open pledge.
+</p>
+
+<figure>
+  <div class="shot"><img src="../demo-shots/03-dashboard-after-setup.png" alt="Admin dashboard"></div>
+  <figcaption><span class="num-badge">4.1</span><b>The dashboard.</b> Greeting and date at the top, the counts for news, events, photos and sermons, a website-health panel, then quick actions and the waiting-on-you list.</figcaption>
+</figure>
+
+<h2>4.2 &nbsp;The menu</h2>
+<p>
+  The menu is grouped the way the office thinks, and it is filtered to your role &mdash;
+  a group whose links are all forbidden disappears completely rather than showing
+  dead entries.
+</p>
+<table>
+  <thead><tr><th style="width:22%">Group</th><th>What lives there</th></tr></thead>
+  <tbody>
+    <tr><td><b>Overview</b></td><td>Dashboard, Media library, Help &amp; guide.</td></tr>
+    <tr><td><b>Website content</b></td><td>Page content (home page &amp; footer, welcome, about, programmes, site settings), News, Events and RSVPs, Photo gallery, Sermons, Leadership, Ministries and join requests.</td></tr>
+    <tr><td><b>Church life</b></td><td>Care &amp; prayer (contact messages, prayer requests, testimonies, connect requests, newsletter list) and Giving (service offering, pledges &amp; contributions, record contribution, import statement, giving ledger, monthly report).</td></tr>
+    <tr><td><b>Messaging</b></td><td>Message centre, SMS opt-outs, Newsletter.</td></tr>
+    <tr><td><b>Client billing</b></td><td>Quotes &amp; invoices for website work done for other churches, and the price list behind them.</td></tr>
+    <tr><td><b>Administration</b></td><td>Admin accounts (add, list, roles &amp; rights) and the audit trail with its CSV export.</td></tr>
+  </tbody>
+</table>
+<p>
+  Two buttons sit above the menu on every page: <b>Edit website</b> opens the public
+  site in a new tab so you can check your work, and <b>View website</b> shows it as a
+  visitor sees it.
+</p>
+
+<h2>4.3 &nbsp;&ldquo;Not your desk&rdquo;</h2>
+<p>
+  If you open a page your role does not hold &mdash; by following an old link, a
+  bookmark, or by typing the address &mdash; the system shows a short refusal page naming
+  the right that is missing. It is not a fault and it is not a broken link: it is the
+  permission system doing its job. Ask a System Administrator if the right genuinely
+  belongs to your work.
+</p>
+
+<div class="note">
+  <b>Why the refusal matters.</b> The same check runs behind every save and delete
+  handler, not just the pages. Hiding a button is cosmetic; the gate is what actually
+  stops an unauthorised change.
+</div>
+
+<h2>4.4 &nbsp;Help &amp; guide</h2>
+<p>
+  <b>Help &amp; guide</b> in the Overview group repeats the essentials in short form &mdash;
+  what each screen is for and which role normally owns it. When this PDF is out of
+  date, the help page and the labels on the screen are the source of truth.
+</p>
+
+<!-- ============================ 5 ============================ -->
+<h1 class="section"><span class="n">5</span>Keeping the website current</h1>
+<p class="section-lede">
+  Four kinds of change cover nearly everything: wording, news, events and photos.
+  Each one is published the moment you save it &mdash; there is no separate deploy step.
+</p>
+
+<h2>5.1 &nbsp;Page copy &mdash; Page content</h2>
+<p>
+  <b>Page content</b> holds the words on the site, grouped by page: home page and
+  footer, welcome note, about us, our programmes, and site settings. Each field has a
+  label that matches what the visitor sees, so you edit the sentence, not a template.
+</p>
+<ol class="steps">
+  <li>Open <b>Page content</b> and choose the page you are changing.</li>
+  <li>Edit the field. Leave a field empty to fall back to the built-in wording.</li>
+  <li>Press <b>Save</b>, then open <b>View website</b> to read it as a visitor would.</li>
+</ol>
+
+<figure>
+  <div class="shot"><img src="../demo-shots/19-site-content.png" alt="Page content editor"></div>
+  <figcaption><span class="num-badge">5.1</span><b>Page content.</b> The page picker runs down the left and the live wording sits beside it. Changes are saved per page.</figcaption>
+</figure>
+
+<h2>5.2 &nbsp;News</h2>
+<p>
+  News is the fastest way to tell the church something. Write a story, add a picture,
+  and it appears on the home page and on <b>News &amp; updates</b> immediately.
+</p>
+<ol class="steps">
+  <li><b>News &rarr; Write</b>: title, short standfirst, image, body.</li>
+  <li>Save. The story is live; the date is the publish date.</li>
+  <li><b>News &rarr; All</b> lists every story with an <b>Edit</b> link for corrections.</li>
+</ol>
+
+<figure>
+  <div class="shot"><img src="../demo-shots/16-news-list.png" alt="Admin news list"></div>
+  <figcaption><span class="num-badge">5.2</span><b>All news.</b> Newest first, with the publish date and the edit link for each story.</figcaption>
+</figure>
+
+<h2>5.3 &nbsp;Events and RSVPs</h2>
+<p>
+  An event carries a title, a date and time, a venue and a description. Adding it puts
+  it on the public events page in date order, and the RSVP form on the detail page
+  starts accepting names straight away.
+</p>
+<ol class="steps">
+  <li><b>Events &rarr; New</b>: fill in the details and save.</li>
+  <li>Check the public page &mdash; the date is shown as a written day, not a raw number.</li>
+  <li><b>Events &rarr; RSVPs</b> lists who is coming and how many guests they are bringing.</li>
+</ol>
+
+<figure>
+  <div class="shot"><img src="../demo-shots/17-events-list.png" alt="Admin events list"></div>
+  <figcaption><span class="num-badge">5.3</span><b>All events.</b> Upcoming and past events in one list, each editable, with the RSVP counts beside them.</figcaption>
+</figure>
+
+<h2>5.4 &nbsp;Sermons, photos, leadership and ministries</h2>
+<table>
+  <thead><tr><th style="width:24%">Screen</th><th>What it does</th><th style="width:22%">Notes</th></tr></thead>
+  <tbody>
+    <tr><td><b>Sermons</b></td><td>Add a message with preacher, date, series, passage and notes, plus an audio or video link.</td><td>Drafts stay hidden until published.</td></tr>
+    <tr><td><b>Photo gallery</b></td><td>Upload photos with a caption; the newest sit first on the public gallery.</td><td>Reuse any image from the Media library.</td></tr>
+    <tr><td><b>Leadership</b></td><td>Add a pastor or elder with role, zone, phone, email and photo.</td><td>Shown on <code>our-excos.php</code>.</td></tr>
+    <tr><td><b>Ministries</b></td><td>Create a ministry or home group with leader, meeting day, time, venue and WhatsApp link; read the join requests.</td><td>Each ministry gets its own public page.</td></tr>
+  </tbody>
+</table>
+
+<h2>5.5 &nbsp;The Media library</h2>
+<p>
+  Every image you upload is kept once and reused by filename, so the same photo can
+  serve a news story, an event and the gallery without being uploaded three times.
+  Crop and resize before uploading &mdash; the site scales images, it does not improve
+  them.
+</p>
+
+<div class="note">
+  <b>A five-minute check after any content change:</b> open <b>View website</b>, look at
+  the home page and the page you edited on a phone as well as the desktop, and check
+  that the date and the spelling of names are right. Text that reads oddly on a phone
+  is usually a paragraph that is simply too long.
+</div>
+
+<!-- ============================ 6 ============================ -->
+<h1 class="section"><span class="n">6</span>The church office inbox</h1>
+<p class="section-lede">
+  Everything a visitor submits &mdash; a message, a prayer request, a testimony, a request
+  to be baptised &mdash; arrives here, never in an email inbox that only one person can
+  see.
+</p>
+
+<h2>6.1 &nbsp;Contact and visit messages</h2>
+<p>
+  <b>Care &amp; prayer &rarr; Contact messages</b> holds both the contact form and the
+  &ldquo;plan your visit&rdquo; enquiries, marked as contact or visit. Open a message to read it
+  in full, reply outside the system, then set its status so the rest of the office can
+  see it has been handled.
+</p>
+
+<figure>
+  <div class="shot"><img src="../demo-shots/20-messages.png" alt="Contact messages inbox"></div>
+  <figcaption><span class="num-badge">6.1</span><b>The inbox.</b> One row per enquiry with its type, date, status and the person&rsquo;s details; open a row to read and update it.</figcaption>
+</figure>
+
+<h2>6.2 &nbsp;Prayer requests and testimonies</h2>
+<p>
+  Prayer requests carry a private flag: a private request is for the pastoral team and
+  never appears on the public prayer page. Mark each one as prayed when it has been
+  covered, so the list reflects reality.
+</p>
+<p>
+  Testimonies are different &mdash; they are <b>moderated</b>. A submitted testimony waits
+  in the admin until someone approves it, and only then does it appear on the public
+  page. Approving and un-approving are both one click, and both are recorded.
+</p>
+
+<h2>6.3 &nbsp;Next steps and connect requests</h2>
+<p>
+  Requests for membership, baptism, counselling or volunteering arrive under
+  <b>Connect requests</b>. Treat this as the follow-up list: each row has the person&rsquo;s
+  contact details and the step they asked about, and the status column is how the
+  office avoids two people calling the same visitor.
+</p>
+
+<h2>6.4 &nbsp;Newsletter and SMS</h2>
+<table>
+  <thead><tr><th style="width:26%">Screen</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><b>Newsletter list</b></td><td>Everyone who subscribed, with an export to CSV for the mailing tool. Confirmations and unsubscribes are handled by the public pages automatically.</td></tr>
+    <tr><td><b>Newsletter</b></td><td>Compose a mail-out to the list and review what was sent previously.</td></tr>
+    <tr><td><b>Message centre</b></td><td>SMS broadcasts to the church family, with the delivery result of each send.</td></tr>
+    <tr><td><b>SMS opt-outs</b></td><td>The people who asked not to receive texts. They are excluded from every broadcast automatically &mdash; do not re-add them by hand.</td></tr>
+  </tbody>
+</table>
+
+<div class="warn">
+  <b>Before any broadcast:</b> check the recipient count, send it to yourself first if the
+  tool allows, and remember that an SMS cannot be recalled once it has left the
+  system.
+</div>
+
+<!-- ============================ 7 ============================ -->
+<h1 class="section"><span class="n">7</span>The giving books</h1>
+<p class="section-lede">
+  One ledger holds every shilling that comes in, whether it arrived as cash in the
+  bag, an M-Pesa payment or a bank deposit. The rule that keeps it honest is simple:
+  each source is posted once, and a wrong figure is corrected or excluded &mdash; never
+  deleted.
+</p>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="t">Sunday</div><div class="v">1 sheet</div><div class="s">Cash counted by denomination, posted as one offering line.</div></div>
+  <div class="kpi"><div class="t">Statements</div><div class="v">1 import</div><div class="s">M-Pesa and bank lines, fingerprinted against duplicates.</div></div>
+  <div class="kpi"><div class="t">Corrections</div><div class="v">1 trail</div><div class="s">Every edit, exclusion and re-categorisation is attributed.</div></div>
+</div>
+
+<h2>7.1 &nbsp;Sunday &mdash; count the offering</h2>
+<p>
+  <b>Giving &rarr; Service offering</b> is the ushers&rsquo; sheet. Count the notes and coins by
+  denomination, add the M-Pesa and till totals the service declared, and save. The
+  cash becomes a single offering line in the ledger.
+</p>
+
+<figure>
+  <div class="shot"><img src="../demo-shots/12-service-offering.png" alt="Service offering sheet"></div>
+  <figcaption><span class="num-badge">7.1</span><b>The ushers&rsquo; sheet.</b> Service date, which service, who counted, then the denomination grid. Mobile money is recorded here for reconciliation but is not posted &mdash; it arrives with the M-Pesa statement.</figcaption>
+</figure>
+
+<div class="note">
+  <b>Why the same date never creates a second line.</b> Saving the sheet again on the
+  same date and service updates the existing entry instead of adding a duplicate, so a
+  recount corrects the figure rather than doubling it. The declared M-Pesa totals are
+  kept for the month-end check against the paybill statement.
+</div>
+
+<h2>7.2 &nbsp;Statement import</h2>
+<p>
+  <b>Giving &rarr; Import statement</b> reads an M-Pesa or bank statement as CSV, TSV or
+  plain text, or accepts statement text pasted into the box. Every line is shown for
+  review <em>before</em> anything is saved.
+</p>
+<ol class="steps">
+  <li>Upload the statement file, or paste the statement text.</li>
+  <li>Choose where it came from, or let the system detect it.</li>
+  <li>Press <b>Read statement</b>. Each line appears with a suggested category and the reference.</li>
+  <li>Fix any category that is wrong, untick anything that should not be counted, then commit.</li>
+</ol>
+
+<figure>
+  <div class="shot"><img src="../demo-shots/14-statement-import.png" alt="Statement import screen"></div>
+  <figcaption><span class="num-badge">7.2</span><b>Import a statement.</b> The panel on the right explains exactly what is read, what is skipped and how duplicates are stopped.</figcaption>
+</figure>
+
+<div class="warn">
+  <b>PDFs, scans and phone screenshots are not read.</b> Export the statement as CSV from
+  the bank or M-Pesa portal, or paste the text. Re-uploading a statement you already
+  imported reports the lines as already present and adds nothing &mdash; that message is
+  the duplicate protection working, not an error.
+</div>
+
+<h2>7.3 &nbsp;The ledger</h2>
+<p>
+  <b>Giving &rarr; Giving ledger</b> is the single list of money received. Filter by month,
+  category, channel or status, or search a name, phone number or receipt reference. The
+  totals at the top follow the filters, so a filtered view can be exported exactly as
+  it reads.
+</p>
+
+<figure>
+  <div class="shot"><img src="../demo-shots/11-ledger.png" alt="Giving ledger"></div>
+  <figcaption><span class="num-badge">7.3</span><b>The ledger.</b> Month and year totals, the review-queue count, the import shortcut, then the filters and the category breakdown for the filtered set.</figcaption>
+</figure>
+
+<h3>Correcting a line</h3>
+<ol class="steps">
+  <li>Open the line and change the category, status or note.</li>
+  <li>Save. The change is written to the audit trail with your name against it.</li>
+  <li>If a line should not count at all, <b>exclude</b> it. It stays visible and auditable but drops out of every total.</li>
+</ol>
+<p>
+  Nothing is ever deleted to fix a figure. An excluded duplicate remains in the record
+  with the reason, which is exactly what an auditor asks for.
+</p>
+
+<h2>7.4 &nbsp;Pledges</h2>
+<p>
+  <b>Giving &rarr; Pledges &amp; contributions</b> tracks promises separately from money
+  received. Confirming a payment against a pledge creates the matching ledger line and
+  moves the pledge to fulfilled; reversing the confirmation keeps the ledger line but
+  marks it excluded, so the totals return to where they were without losing history.
+</p>
+
+<figure>
+  <div class="shot"><img src="../demo-shots/15-pledges.png" alt="Pledges list"></div>
+  <figcaption><span class="num-badge">7.4</span><b>Pledges.</b> Each pledge shows the amount promised, what has been confirmed and its status, with the confirm action beside it.</figcaption>
+</figure>
+
+<h2>7.5 &nbsp;The monthly report</h2>
+<p>
+  <b>Giving &rarr; Monthly report</b> is the page you hand to the board: received this
+  month, money out, the change against last month, the split by category and by
+  channel, the review flags, pledge fulfilment and the statement batches behind the
+  numbers.
+</p>
+
+<figure>
+  <div class="shot"><img src="../demo-shots/13-monthly-report.png" alt="Monthly giving report"></div>
+  <figcaption><span class="num-badge">7.5</span><b>Monthly report.</b> Pick the month, then use <b>Print / save as PDF</b> for the copy that goes to the treasurer. <b>View</b> shows the same page on screen.</figcaption>
+</figure>
+
+<h2>7.6 &nbsp;Exporting</h2>
+<p>
+  <b>Export CSV</b> on the ledger respects the filters you have applied and opens cleanly
+  in Excel, with the file marked as UTF-8 so names and the shilling sign survive. The
+  monthly report has its own print-to-PDF path and needs no export.
+</p>
+
+<div class="note">
+  <b>Month-end, in order:</b> post the last Sunday&rsquo;s offering sheet &rarr; import the
+  M-Pesa and bank statements &rarr; clear the review queue &rarr; confirm any pledges paid
+  &rarr; check that the declared mobile totals on the sheets agree with the paybill
+  statement &rarr; print the monthly report.
+</div>
+
+<!-- ============================ 8 ============================ -->
+<h1 class="section"><span class="n">8</span>People, roles and the audit trail</h1>
+<p class="section-lede">
+  This section is the System Administrator&rsquo;s desk. It is deliberately slow: every
+  change to a person&rsquo;s access needs the current password and a fresh authenticator
+  code, and every change is written down.
+</p>
+
+<h2>8.1 &nbsp;Staff accounts</h2>
+<p>
+  <b>Admin accounts &rarr; Admin list</b> shows every account with its role and status.
+  <b>Add admin</b> creates one; editing an account changes the person&rsquo;s name, username,
+  email, role, password or active state.
+</p>
+
+<figure>
+  <div class="shot"><img src="../demo-shots/18-admin-accounts.png" alt="Admin accounts list"></div>
+  <figcaption><span class="num-badge">8.1</span><b>Admin accounts.</b> Each row carries the person, their role and whether the account is active; the actions sit at the end of the row.</figcaption>
+</figure>
+
+<ol class="steps">
+  <li><b>Add admin</b>: name, username, email, password, role.</li>
+  <li>Give the person their username and a temporary password, and ask them to change it.</li>
+  <li>When someone leaves, <b>switch the account off</b> rather than deleting it &mdash; the audit trail keeps pointing at a real person, and the history stays readable.</li>
+</ol>
+
+<div class="note">
+  <b>What an administrator can hand out is limited.</b> A Church Administrator adding a
+  user sees only roles whose rights they hold themselves; the System Administrator role
+  is not in their list, and posting its id directly is refused.
+</div>
+
+<h2>8.2 &nbsp;Roles &amp; rights</h2>
+<p>
+  A role is a job in the office, not a person. <b>Roles &amp; rights</b> lists the eight roles,
+  the people in each and how many rights it holds. Selecting a role opens the rights
+  editor: grouped checkboxes, an impact preview of how many people are affected, and a
+  note of what happens to their sessions.
+</p>
+
+<figure>
+  <div class="shot"><img src="../demo-shots/07-role-editor-step-up.png" alt="Roles and rights editor"></div>
+  <figcaption><span class="num-badge">8.2</span><b>Roles &amp; rights.</b> Role details at the top, the rights grouped as the menu is grouped, then the current password and authenticator code required to save.</figcaption>
+</figure>
+
+<ol class="steps">
+  <li>Select the role and tick or untick the rights it should hold.</li>
+  <li>Read the impact preview: it names how many people will be affected and whether their sessions will be signed out.</li>
+  <li>Enter your current password and a fresh authenticator code, then <b>Save rights</b>.</li>
+  <li>Everyone in that role is signed out and signs in again with the new menu &mdash; that is how a removed right takes effect immediately.</li>
+</ol>
+
+<h3>What the system will refuse</h3>
+<table>
+  <thead><tr><th style="width:40%">Attempt</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Editing the System Administrator role&rsquo;s rights</td><td class="no">Refused &mdash; the role is locked so the church cannot lock itself out.</td></tr>
+    <tr><td>Deleting a role that still has people in it</td><td class="no">Refused until those people are moved to another role.</td></tr>
+    <tr><td>Granting a right you do not hold yourself</td><td class="no">Refused by the save handler, whatever the form posts.</td></tr>
+    <tr><td>Removing, demoting or switching off the last active System Administrator</td><td class="no">Refused &mdash; at least one active System Administrator must remain.</td></tr>
+    <tr><td>Changing rights without the password and code</td><td class="no">Refused; the page explains what is missing.</td></tr>
+  </tbody>
+</table>
+
+<h2>8.3 &nbsp;The confirmation prompt</h2>
+<p>
+  Role and staff-account changes ask for the current password <em>and</em> a fresh
+  authenticator code. A password alone, or an open browser left unattended, is not
+  enough to change access.
+</p>
+
+<div class="cols">
+  <div>
+    <figure>
+      <div class="shot"><img src="../demo-shots/08-stepup-rejected.png" alt="Step-up refused"></div>
+      <figcaption><span class="num-badge">8.3a</span><b>Refused.</b> Saving without the confirmation writes nothing and returns a plain explanation.</figcaption>
+    </figure>
+  </div>
+  <div>
+    <figure>
+      <div class="shot"><img src="../demo-shots/09-stepup-accepted.png" alt="Step-up accepted"></div>
+      <figcaption><span class="num-badge">8.3b</span><b>Accepted.</b> With the password and a fresh code, the change is saved and appears in the audit trail.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<div class="danger">
+  <b>An account with no authenticator cannot make access changes at all.</b> The system
+  fails closed rather than falling back to password-only. Enrol the account on
+  <b>Two-step verification</b> first.
+</div>
+
+<h2>8.4 &nbsp;The audit trail</h2>
+<p>
+  <b>Administration &rarr; Audit log</b> is the accountability record. It is append-only:
+  the database itself refuses updates and deletes on it, so a row cannot be edited or
+  removed from the panel &mdash; not even by a System Administrator.
+</p>
+
+<figure>
+  <div class="shot"><img src="../demo-shots/10-audit-trail.png" alt="Audit log"></div>
+  <figcaption><span class="num-badge">8.4</span><b>The audit trail.</b> Newest first: time, actor and username, address, action, a plain summary, the record affected, and the route it happened on.</figcaption>
+</figure>
+
+<p>Recorded events include:</p>
+<table>
+  <thead><tr><th style="width:34%">Action</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td><code>auth.sign_in</code></td><td>A successful sign-in, with the address it came from.</td></tr>
+    <tr><td><code>auth.mfa_enrolled</code> / <code>auth.mfa_reset</code></td><td>Two-step verification switched on, or cleared by an operator.</td></tr>
+    <tr><td><code>auth.mfa_failed</code></td><td>A wrong or reused authenticator code.</td></tr>
+    <tr><td><code>role.created</code> / <code>role.updated</code></td><td>A role created, or its rights changed &mdash; with before and after.</td></tr>
+    <tr><td><code>admin.created</code> / <code>admin.updated</code> / <code>admin.deleted</code></td><td>Staff accounts added, changed or removed.</td></tr>
+    <tr><td><code>giving.*</code></td><td>Ledger corrections, exclusions, imports and pledge confirmations.</td></tr>
+    <tr><td><code>billing.*</code></td><td>Quotation created, changed, sent, accepted or declined; invoice and receipt raised; document emailed; price list changed.</td></tr>
+    <tr><td><code>audit.exported</code></td><td>Someone downloaded the trail, and how many rows they took.</td></tr>
+  </tbody>
+</table>
+
+<h3>Filtering and exporting</h3>
+<p>
+  Filters cover the action, the kind of record, the person, a date range and free text,
+  and they combine. <b>Export audit log</b> writes the filtered rows to CSV and records
+  an <code>audit.exported</code> entry for the download itself. Both the log and the export
+  are marked <code>private, no-store</code>, so browsers and proxies do not keep a copy of
+  the trail on disk.
+</p>
+<figure><figcaption style="border:0;background:#fff;padding-left:0"><b>Two separate rights.</b> <code>audit.view</code> opens the log; <code>audit.export</code> downloads it. The System Administrator holds both, but they can be given to an auditor independently of any other access.</figcaption></figure>
+
+<!-- ============================ 9 BILLING ============================ -->
+<h1 class="section"><span class="n">9</span>Billing: quoting church website work</h1>
+<p class="section-lede">
+  Client billing is the studio&rsquo;s quoting desk. It prices website work for other
+  churches from four fixed packages, writes the quotation, and carries the same lines
+  into an invoice and then a receipt without retyping a figure. The group appears in the
+  menu only for roles holding <code>billing.quotes</code>.
+</p>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="t">Packages</div><div class="v">4</div><div class="s">Foundation to Multi-Campus, each with a build fee and a monthly care plan.</div></div>
+  <div class="kpi"><div class="t">Documents</div><div class="v">QTE &rarr; INV &rarr; RCT</div><div class="s">Each conversion keeps its own reference and a pointer to what it came from.</div></div>
+  <div class="kpi"><div class="t">Money</div><div class="v">1 balance</div><div class="s">Deposits, part payments and receipts all follow the same invoice.</div></div>
+</div>
+
+<h2>9.1 &nbsp;The four packages</h2>
+<p>
+  <b>Client billing &rarr; Quotes &amp; invoices</b> opens on the four packages. Each one is
+  a one-off build fee plus a monthly care plan covering hosting, SSL, backups, security
+  updates and support. The prices ship at Kenyan market rates for 2026; they are
+  starting points, not a straitjacket.
+</p>
+<table>
+  <thead>
+    <tr><th style="width:19%">Package</th><th style="width:21%">One-off build</th><th style="width:20%">Care plan</th><th>Who it suits</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><b>Foundation</b></td><td>KES 65,000</td><td>KES 3,500 a month</td><td>Up to 150 members and monthly giving under KES 150,000.</td></tr>
+    <tr><td><b>Growth</b></td><td>KES 140,000</td><td>KES 7,500 a month</td><td>150&ndash;500 members; the full church office, giving ledger and newsletter.</td></tr>
+    <tr><td><b>Ministry Pro</b></td><td>KES 240,000</td><td>KES 12,000 a month</td><td>500&ndash;1,500 members; SMS, roles and rights, two-step sign-in, audit trail.</td></tr>
+    <tr><td><b>Multi-Campus</b></td><td>KES 420,000</td><td>KES 20,000 a month</td><td>1,500+ members, branches or a denomination, with consolidated giving.</td></tr>
+  </tbody>
+</table>
+<p class="tbl-note">
+  Extras sit on top &mdash; an extra campus, live M-Pesa, content migration, a brand
+  refresh, an AI assistant, SMS bundles, an extra training day and search setup. Extras
+  with a monthly figure add to the care plan rather than the invoice.
+</p>
+
+<figure>
+  <div class="shot"><img src="../demo-shots/33-quotes-after-tests.png" alt="Quotes and invoices screen with the four packages"></div>
+  <figcaption><span class="num-badge">9.1</span><b>The quote desk.</b> The four packages with their build fee and monthly care at the top, the open/accepted/unpaid totals above them, and every document raised so far in the list underneath.</figcaption>
+</figure>
+
+<h2>9.2 &nbsp;Building a quotation</h2>
+<p>
+  A quotation is built from what the church can afford and what it needs, not from a
+  blank page. Choosing <b>Quote this tier</b> starts on that package; <b>New quote</b>
+  starts on Growth. Either way the builder is the same screen.
+</p>
+<ol class="steps">
+  <li>Enter the church&rsquo;s name, town, contact person, phone and email &mdash; these print on the document.</li>
+  <li>Add the congregation size and the monthly giving. Size sets a floor on the package (150, 500 and 1,500 members); giving is only used to test affordability and never prints.</li>
+  <li>Tick what they need: sermons, the giving ledger, pledges, SMS, office roles, a second campus and so on.</li>
+  <li>Add any extras, then set the discount, VAT, the number of care months and the dates.</li>
+  <li>Watch the <b>Live total</b> panel: build, extras, subtotal, discount, VAT, total, deposit, care plan and first year in all.</li>
+  <li>Press <b>Save quotation</b>. It gets a <code>QTE-2026-0001</code> reference and opens as the document the church receives.</li>
+</ol>
+
+<figure>
+  <div class="shot"><img src="../demo-shots/28-quote-builder.png" alt="Quote builder with live totals"></div>
+  <figcaption><span class="num-badge">9.2</span><b>The builder.</b> Church details and package on the left, the live total and affordability band on the right. Ticking a need moves the green <b>Recommended</b> badge to the smallest package that already covers everything.</figcaption>
+</figure>
+
+<div class="note">
+  <b>The recommendation is a floor, not a sales target.</b> It is the smallest package
+  whose own feature list covers everything ticked, raised further if the congregation is
+  big enough to need it. The affordability band is the first-year cost (build plus care)
+  as a share of annual giving: under 1.5% is comfortable, up to 3% is a stretch worth
+  naming, and above 3% call for a smaller package, a phased build or a funder.
+</div>
+
+<h2>9.3 &nbsp;Sending the quotation</h2>
+<p>
+  The quotation page shows the document exactly as it prints: issuer, church, package,
+  priced lines, VAT and totals, the care-plan note and the terms. The buttons above it
+  move it through the workflow.
+</p>
+<ol class="steps">
+  <li><b>Print / save as PDF</b> uses the browser&rsquo;s print dialog &mdash; choose <em>Save as PDF</em> for the file to attach to your own email.</li>
+  <li><b>Email PDF</b> sends the document through the SMTP server set in <b>Site settings</b>, with a covering note.</li>
+  <li><b>Mark as sent</b> records that the church has the quotation. From that moment it is locked.</li>
+  <li>When the church answers, press <b>Church accepted</b> or <b>Declined</b>.</li>
+  <li>Need a revised version? <b>Duplicate</b> turns any document into a new draft quotation you can change.</li>
+</ol>
+
+<figure>
+  <div class="shot"><img src="../demo-shots/29-quote-document.png" alt="Quotation document with action buttons"></div>
+  <figcaption><span class="num-badge">9.3</span><b>The quotation.</b> Its own reference, issue and validity dates, the church and package blocks, then the priced lines and terms. Edit, send, duplicate or delete a draft from the bar above.</figcaption>
+</figure>
+
+<div class="warn">
+  <b>A sent quotation cannot be edited.</b> That is deliberate: it is the record of what
+  the church was offered. Change the price or the scope by duplicating it into a new
+  draft, not by altering the copy they already hold.
+</div>
+
+<h2>9.4 &nbsp;From quotation to invoice</h2>
+<p>
+  An accepted quotation becomes an invoice in one step. The invoice is a new document:
+  it takes the next <code>INV-</code> number and copies every line and total, so it can
+  never quietly disagree with what was signed.
+</p>
+<ol class="steps">
+  <li>Open the accepted quotation and press <b>Convert to invoice</b>.</li>
+  <li>Send or print the invoice; it carries the same lines, VAT and deposit.</li>
+  <li>When money arrives, press <b>Record payment</b>, enter the amount, the method (M-Pesa, bank, cash, cheque) and the reference, then save.</li>
+  <li>A part payment issues a receipt for what was received and keeps the invoice open with the balance showing. The final payment closes it.</li>
+  <li>If the church pays in full on the spot, <b>Paid &mdash; issue receipt</b> on the accepted quotation records the payment and raises the receipt in one go.</li>
+</ol>
+
+<figure>
+  <div class="shot"><img src="../demo-shots/30-invoice.png" alt="Invoice document with record payment"></div>
+  <figcaption><span class="num-badge">9.4</span><b>The invoice.</b> Its own <code>INV-2026-0001</code> reference and the quotation&rsquo;s lines. <b>Record payment</b> opens the amount, method and reference form; the balance stays on the invoice until it is cleared.</figcaption>
+</figure>
+
+<h2>9.5 &nbsp;The receipt and the paper trail</h2>
+<p>
+  A receipt is the record that money was received. It gets an <code>RCT-</code> reference,
+  names the payment method and reference, and cannot take another payment. When VAT is
+  switched on, each receipt carries its share of the VAT inside the amount received, so
+  the receipts of an invoice add up to its VAT and its total.
+</p>
+
+<figure>
+  <div class="shot"><img src="../demo-shots/31-receipt.png" alt="Receipt document"></div>
+  <figcaption><span class="num-badge">9.5</span><b>The receipt.</b> Own reference, the date and method of payment, the amount received, and the same terms as the rest of the document.</figcaption>
+</figure>
+
+<p>
+  Under every document, on screen and never printed, the <b>Paper trail</b> card lists
+  the invoice and receipts raised from it and every email sent, with the address, date
+  and who sent it. The <b>Your working notes</b> panel above it repeats the package the
+  answers point at, the affordability band and the first-year figure &mdash; useful in the
+  meeting, invisible to the church.
+</p>
+
+<h2>9.6 &nbsp;Prices, permissions and who should hold them</h2>
+<p>
+  <b>Client billing &rarr; Price list</b> holds the studio&rsquo;s own name and contacts, all
+  four packages, the extras, VAT, the deposit percentage, how many days a quote stays
+  valid, and the terms that print on each kind of document. Changing a price affects
+  new quotations only; documents already raised keep the figures they were made with.
+</p>
+<table>
+  <thead><tr><th style="width:34%">Right</th><th>What it opens</th></tr></thead>
+  <tbody>
+    <tr><td><code>billing.quotes</code></td><td>Quotes &amp; invoices: build, send, accept, decline, invoice, record payments, issue receipts and email documents.</td></tr>
+    <tr><td><code>billing.pricing</code></td><td>The price list: package prices, extras, VAT, deposit, validity and printed terms.</td></tr>
+  </tbody>
+</table>
+
+<div class="warn">
+  <b>Quote from the desk; change prices from the studio.</b> The Church Administrator
+  role can quote and invoice, but not change the price list. Keep
+  <code>billing.pricing</code> to the System Administrator so a quoted figure cannot be
+  moved after the church has seen it.
+</div>
+
+<div class="note">
+  <b>Every step is written down.</b> Creating, changing, sending, accepting, declining,
+  invoicing, issuing a receipt, emailing a document and changing the price list all land
+  in the audit trail with the person&rsquo;s name and the time.
+</div>
+
+<!-- ============================ 10 ============================ -->
+<h1 class="section"><span class="n">10</span>Everyday routines and troubleshooting</h1>
+<p class="section-lede">
+  Print this section. It is the part of the guide the office will actually use on a
+  busy Monday.
+</p>
+
+<h2>10.1 &nbsp;The routine</h2>
+<table>
+  <thead><tr><th style="width:18%">When</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td><b>Each morning</b></td><td>Sign in, read the dashboard counts, clear new messages and visit plans, mark prayed requests, approve or hold testimonies.</td></tr>
+    <tr><td><b>Each Sunday</b></td><td>Ushers post the offering sheet and keep the declared M-Pesa and till totals; the office checks the next week&rsquo;s events and news are correct.</td></tr>
+    <tr><td><b>Each week</b></td><td>Import the M-Pesa statement, clear the review queue, confirm pledges paid, publish the sermon, add photos.</td></tr>
+    <tr><td><b>Each month</b></td><td>Import the bank statement, reconcile the declared mobile totals, print the monthly report, review who still has access.</td></tr>
+    <tr><td><b>Each quarter</b></td><td>Read the audit trail for access changes and exports, and check that every staff account still belongs to someone in the office.</td></tr>
+  </tbody>
+</table>
+
+<h2>10.2 &nbsp;Troubleshooting</h2>
+<table>
+  <thead><tr><th style="width:32%">Symptom</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td>&ldquo;Too many failed sign-in attempts&rdquo;</td><td>Five wrong passwords on one username locks it for 10 minutes; 25 failures from one address locks the address. Wait, then try again &mdash; or ask for the password to be reset.</td></tr>
+    <tr><td>Forgotten password</td><td>There is no self-service reset. A System Administrator sets a new password on the account&rsquo;s edit screen and tells the person.</td></tr>
+    <tr><td>Lost or replaced the phone</td><td>Operator runs <code>php database/reset-mfa.php &lt;username&gt;</code>. It clears the authenticator and signs the account out everywhere; sign in and enrol the new phone.</td></tr>
+    <tr><td>&ldquo;Not your desk&rdquo; on a page you used before</td><td>Your role changed. Ask a System Administrator whether the right belongs to your work; the page names the missing right.</td></tr>
+    <tr><td>&ldquo;Too many incorrect codes&rdquo;</td><td>Five wrong codes in 15 minutes lock code checks for 15 minutes. Wait it out, then use the current code from the app.</td></tr>
+    <tr><td>A statement imports nothing</td><td>PDFs and scans are not read. Export CSV from the bank or M-Pesa portal, or paste the statement text. If the lines are reported as already present, that statement has been imported before.</td></tr>
+    <tr><td>&ldquo;The last System Administrator cannot be removed&rdquo;</td><td>Create or promote another System Administrator first, then make the change.</td></tr>
+    <tr><td>A figure looks wrong in the totals</td><td>Open the ledger, find the line, and check whether it is excluded or mis-categorised. Correct it rather than deleting &mdash; the audit trail keeps the history either way.</td></tr>
+    <tr><td>Saved copy looks stale</td><td>The public pages are cached briefly. Reload with <b>Ctrl&nbsp;+&nbsp;F5</b> before assuming the save failed.</td></tr>
+  </tbody>
+</table>
+
+<h2>10.3 &nbsp;Before the system holds real money</h2>
+<ol class="steps">
+  <li>Delete the demo accounts and set real passwords for the people who remain.</li>
+  <li>Enrol an authenticator for every System Administrator, and for the treasurer.</li>
+  <li>Check the paybill, account number and till in <b>Site settings</b> against the church&rsquo;s own records.</li>
+  <li>Agree who holds the audit rights, and read the trail once a month.</li>
+  <li>Keep the server&rsquo;s backup routine and the operator commands in a safe place.</li>
+</ol>
+
+<!-- ============================ APPENDIX ============================ -->
+<h1 class="section"><span class="n">A</span>Reference</h1>
+
+<h2>A.1 &nbsp;Who can do what</h2>
+<p>
+  Eight roles, thirty-two individual rights. The table below groups them; the exact right
+  names appear beside every checkbox on <b>Roles &amp; rights</b>.
+</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width:30%">Area</th>
+      <th>Can change it</th>
+      <th>Can read it only</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><b>Website wording, photos, news</b></td><td>System Administrator, Church Administrator, Media</td><td>&mdash;</td></tr>
+    <tr><td><b>Events and sermons</b></td><td>System Administrator, Church Administrator, Media, Senior Pastor, Ministry Leader</td><td>&mdash;</td></tr>
+    <tr><td><b>Site settings and giving numbers</b></td><td>System Administrator, Church Administrator</td><td>&mdash;</td></tr>
+    <tr><td><b>Messages, prayer, next steps</b></td><td>System Administrator, Church Administrator, Senior Pastor, Church Secretary</td><td>&mdash;</td></tr>
+    <tr><td><b>Testimonies (approval)</b></td><td>System Administrator, Church Administrator, Senior Pastor</td><td>&mdash;</td></tr>
+    <tr><td><b>Money in: offering, record, import</b></td><td>System Administrator, Finance Officer, Ushering (offering only)</td><td>&mdash;</td></tr>
+    <tr><td><b>Ledger, corrections, export</b></td><td>System Administrator, Finance Officer</td><td>Church Administrator, Senior Pastor</td></tr>
+    <tr><td><b>Pledges</b></td><td>System Administrator, Finance Officer, Church Administrator, Church Secretary</td><td>&mdash;</td></tr>
+    <tr><td><b>Client quotes, invoices and receipts</b></td><td>System Administrator, Church Administrator</td><td>&mdash;</td></tr>
+    <tr><td><b>Billing price list, VAT and terms</b></td><td>System Administrator</td><td>&mdash;</td></tr>
+    <tr><td><b>Monthly report</b></td><td>&mdash;</td><td>System Administrator, Finance Officer, Church Administrator, Senior Pastor</td></tr>
+    <tr><td><b>Staff accounts</b></td><td>System Administrator, Church Administrator (except the System Administrator role itself)</td><td>&mdash;</td></tr>
+    <tr><td><b>Roles and rights</b></td><td>System Administrator only</td><td>&mdash;</td></tr>
+    <tr><td><b>Audit trail</b></td><td>&mdash;</td><td>System Administrator (view and export are separate rights)</td></tr>
+  </tbody>
+</table>
+
+<h2>A.2 &nbsp;Demo accounts on this installation</h2>
+<p>
+  The demonstration data ships with one login per role. All eight currently share the
+  password <code>Grace@2026</code>; change or delete them before the system holds real
+  information.
+</p>
+<table>
+  <thead><tr><th>Name</th><th>Username</th><th>Role</th></tr></thead>
+  <tbody>
+    <tr><td>Church Office</td><td><code>admin</code></td><td>System Administrator</td></tr>
+    <tr><td>Grace Wanjiku</td><td><code>office</code></td><td>Church Administrator</td></tr>
+    <tr><td>CPA Mercy Chebet</td><td><code>finance</code></td><td>Finance Officer / Treasurer</td></tr>
+    <tr><td>Rev. Peter Mwangi</td><td><code>pastor</code></td><td>Senior Pastor</td></tr>
+    <tr><td>Esther Njeri</td><td><code>secretary</code></td><td>Church Secretary</td></tr>
+    <tr><td>Daniel Kiptoo</td><td><code>ministry</code></td><td>Ministry Leader</td></tr>
+    <tr><td>Faith Achieng</td><td><code>media</code></td><td>Media &amp; Communications</td></tr>
+    <tr><td>Brian Mutua</td><td><code>usher</code></td><td>Ushering &amp; Counting</td></tr>
+  </tbody>
+</table>
+
+<h2>A.3 &nbsp;Operator commands</h2>
+<p>Run these on the server, from the project folder, as the person who maintains the installation.</p>
+<table>
+  <thead><tr><th style="width:46%">Command</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>php database/reset-mfa.php &lt;username&gt;</code></td><td>Clears two-step verification for one account, signs it out everywhere, and records <code>auth.mfa_reset</code>. Use it for a lost phone.</td></tr>
+    <tr><td><code>php database/seed-demo.php</code></td><td>Rebuilds the demonstration church and its logins. <b>Destroys</b> the content and giving tables &mdash; never run it on live data.</td></tr>
+    <tr><td><code>php tests/regression/admin-last-active-super.php</code></td><td>Checks that the last active System Administrator is still protected.</td></tr>
+    <tr><td><code>php tests/regression/admin-audit-access-export.php</code></td><td>Checks the audit view/export rights and the export trail entry.</td></tr>
+    <tr><td><code>php tests/regression/billing-math.php</code></td><td>Checks package prices, VAT, the recommendation and the affordability bands.</td></tr>
+    <tr><td><code>php tests/regression/billing-email.php</code></td><td>Checks the document PDF, the email attachment and the paper-trail row.</td></tr>
+  </tbody>
+</table>
+
+<h2>A.4 &nbsp;Where the numbers live</h2>
+<p>
+  Every figure in the panel is derived from the ledger, not typed twice. The ledger is
+  built from four sources only: the Sunday offering sheet, the M-Pesa statement, the
+  bank statement, and manual entries such as a confirmed pledge or a gift reported by a
+  member. If a total looks wrong, one of those four is where to look.
+</p>
+
+<div class="end">
+  <b>Grace Fellowship Church Kenya &mdash; Website &amp; Admin System User Guide, version 1.0.</b>
+  Prepared December 2026 from the running installation; every screenshot in this guide
+  was taken from the live admin panel and the live public site on that date. Where a
+  figure or a label changes in the system, the screen is the source of truth and this
+  document should be refreshed.
+</div>
+
+</body>
+</html>

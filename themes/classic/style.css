@@ -1,0 +1,385 @@
+/* ============================================
+   CLASSIC THEME — Warm, Traditional, Trustworthy
+   Deep navy #1B3A5C + burgundy #8B1A2B + warm gold #C4A265
+   Georgia serif headings, cream bg, formal buttons
+   ============================================ */
+
+body.theme-classic {
+  background-color: #FDF8F0;
+  color: #333;
+}
+
+/* --- Header --- */
+body.theme-classic .site-header .topbar {
+  background: #1B3A5C;
+}
+body.theme-classic .site-header .topbar .topbar-contact li a,
+body.theme-classic .site-header .topbar .topbar-contact li {
+  color: #E8DFD0;
+}
+body.theme-classic .site-header .topbar .topbar-contact li i {
+  color: #C4A265;
+}
+body.theme-classic .site-header .topbar .btn-gold {
+  background: #C4A265;
+  color: #1B3A5C;
+  border: none;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+}
+
+/* --- Navigation --- */
+body.theme-classic .site-header .main-menu-wrapper {
+  background: #fff;
+  border-bottom: 3px solid #C4A265;
+}
+body.theme-classic .site-header .logo .logo-text {
+  color: #1B3A5C;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+body.theme-classic .site-header .navigation .sf-menu > li > a {
+  color: #1B3A5C;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 13px;
+}
+body.theme-classic .site-header .navigation .sf-menu > li > a:hover,
+body.theme-classic .site-header .navigation .sf-menu > li.active > a {
+  color: #8B1A2B;
+}
+
+/* --- Hero --- */
+body.theme-classic .site-hero {
+  background-color: #1B3A5C;
+  text-align: center;
+}
+body.theme-classic .site-hero .hero-eyebrow {
+  color: #C4A265;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+body.theme-classic .site-hero .hero-title {
+  color: #fff;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+body.theme-classic .site-hero .hero-sub {
+  color: #E8DFD0;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+body.theme-classic .site-hero .hero-chip {
+  background: rgba(196,162,101,0.2);
+  color: #C4A265;
+  border: 1px solid rgba(196,162,101,0.4);
+}
+
+/* --- Buttons --- */
+body.theme-classic .btn-gold {
+  background: #C4A265;
+  color: #1B3A5C;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  border: 2px solid #C4A265;
+  border-radius: 3px;
+  padding: 10px 28px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+body.theme-classic .btn-gold:hover {
+  background: #8B1A2B;
+  border-color: #8B1A2B;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(139,26,43,0.3);
+}
+body.theme-classic .btn-primary {
+  background: #1B3A5C;
+  border-color: #1B3A5C;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  border-radius: 3px;
+}
+body.theme-classic .btn-primary:hover {
+  background: #8B1A2B;
+  border-color: #8B1A2B;
+}
+
+/* --- Service Strip --- */
+body.theme-classic .service-strip {
+  background: #1B3A5C;
+}
+body.theme-classic .service-strip .service-item .day {
+  color: #C4A265;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+body.theme-classic .service-strip .service-item .time {
+  color: #fff;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+body.theme-classic .service-strip .service-item .service-name {
+  color: #E8DFD0;
+}
+body.theme-classic .service-strip .service-item i {
+  color: #C4A265;
+}
+
+/* --- Section Headings --- */
+body.theme-classic .section-heading .eyebrow {
+  color: #C4A265;
+  font-family: Georgia, 'Times New Roman', serif;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+body.theme-classic .section-heading h2 {
+  color: #1B3A5C;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+}
+body.theme-classic .section-heading .heading-rule {
+  background: #C4A265;
+}
+
+/* --- Cards --- */
+body.theme-classic .about-card {
+  background: #fff;
+  border: 1px solid #E8DFD0;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  transition: box-shadow 0.3s ease;
+}
+body.theme-classic .about-card:hover {
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+body.theme-classic .about-card .icon {
+  color: #C4A265;
+}
+body.theme-classic .about-card h3 {
+  color: #1B3A5C;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+body.theme-classic .about-card .more {
+  color: #8B1A2B;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+}
+
+/* --- Event Cards --- */
+body.theme-classic .event-card {
+  background: #fff;
+  border: 1px solid #E8DFD0;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+body.theme-classic .event-card .event-date-box {
+  background: #1B3A5C;
+  color: #C4A265;
+}
+body.theme-classic .event-card .event-card-body h4 a {
+  color: #1B3A5C;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+body.theme-classic .event-card .details {
+  color: #8B1A2B;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+}
+
+/* --- News Cards --- */
+body.theme-classic .news-card {
+  background: #fff;
+  border: 1px solid #E8DFD0;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+body.theme-classic .news-card .news-body h4 a {
+  color: #1B3A5C;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+body.theme-classic .news-card .news-date {
+  background: #8B1A2B;
+  color: #fff;
+}
+body.theme-classic .news-card .read-more {
+  color: #8B1A2B;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+}
+
+/* --- Footer --- */
+body.theme-classic .site-footer {
+  background: #1B3A5C;
+  color: #E8DFD0;
+}
+body.theme-classic .site-footer .footer-widget-title {
+  color: #C4A265;
+  font-family: Georgia, 'Times New Roman', serif;
+  border-bottom: 2px solid #C4A265;
+  padding-bottom: 10px;
+}
+body.theme-classic .site-footer a {
+  color: #E8DFD0;
+}
+body.theme-classic .site-footer a:hover {
+  color: #C4A265;
+}
+body.theme-classic .site-footer-bottom {
+  background: #142B44;
+  color: #E8DFD0;
+}
+
+/* --- Forms --- */
+body.theme-classic .form-control {
+  border: 1px solid #D4C5A9;
+  border-radius: 3px;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+body.theme-classic .form-control:focus {
+  border-color: #C4A265;
+  box-shadow: 0 0 0 2px rgba(196,162,101,0.2);
+}
+
+/* --- Page Banner --- */
+body.theme-classic .page-banner {
+  background-color: #1B3A5C;
+}
+body.theme-classic .page-banner .page-banner-title {
+  color: #fff;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+body.theme-classic .page-banner .breadcrumb {
+  background: transparent;
+}
+body.theme-classic .page-banner .breadcrumb a {
+  color: #C4A265;
+}
+
+/* --- Sidebar --- */
+body.theme-classic .sidebar-widget {
+  background: #fff;
+  border: 1px solid #E8DFD0;
+}
+body.theme-classic .sidebar-widget-title h3 {
+  color: #1B3A5C;
+  font-family: Georgia, 'Times New Roman', serif;
+  border-bottom: 2px solid #C4A265;
+}
+body.theme-classic .sidebar-visit-box {
+  background: #1B3A5C;
+  color: #fff;
+}
+body.theme-classic .sidebar-visit-box h4 {
+  color: #C4A265;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+/* --- Gallery --- */
+body.theme-classic .gallery-caption {
+  background: rgba(27,58,92,0.9);
+  color: #C4A265;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+/* --- Pagination --- */
+body.theme-classic .pagination-wrap .btn-default {
+  border: 1px solid #C4A265;
+  color: #1B3A5C;
+}
+body.theme-classic .pagination-wrap .btn-default:hover {
+  background: #C4A265;
+  color: #fff;
+}
+
+/* --- Welcome Section --- */
+body.theme-classic .welcome-content {
+  font-family: Georgia, 'Times New Roman', serif;
+  line-height: 1.8;
+}
+body.theme-classic .welcome-quote {
+  color: #8B1A2B;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  border-left: 4px solid #C4A265;
+  padding-left: 20px;
+}
+
+/* --- Donation Section --- */
+body.theme-classic .giving-option-card {
+  background: #fff;
+  border: 1px solid #E8DFD0;
+  border-radius: 4px;
+}
+body.theme-classic .giving-option-card h3 {
+  color: #1B3A5C;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+/* --- Alerts --- */
+body.theme-classic .alert-success {
+  background: #D5EDDA;
+  border-color: #C4A265;
+  color: #1B3A5C;
+}
+body.theme-classic .alert-danger {
+  background: #F2DEDE;
+  border-color: #8B1A2B;
+  color: #8B1A2B;
+}
+
+/* --- Contact Info Cards --- */
+body.theme-classic .contact-info-card {
+  background: #fff;
+  border: 1px solid #E8DFD0;
+  border-radius: 4px;
+  text-align: center;
+  padding: 30px 20px;
+}
+body.theme-classic .contact-info-card i {
+  color: #C4A265;
+  font-size: 32px;
+}
+body.theme-classic .contact-info-card h4 {
+  color: #1B3A5C;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+/* --- Inner Heading --- */
+body.theme-classic .inner-heading h2 {
+  color: #1B3A5C;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+body.theme-classic .inner-heading .eyebrow {
+  color: #C4A265;
+}
+
+/* --- Page Card --- */
+body.theme-classic .page-card {
+  background: #fff;
+  border: 1px solid #E8DFD0;
+  border-radius: 4px;
+}
+
+/* --- Post Content --- */
+body.theme-classic .post-page-header h2 {
+  color: #1B3A5C;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+body.theme-classic .post-page-header .eyebrow {
+  color: #C4A265;
+}
+
+/* --- Visit Button --- */
+body.theme-classic .visit-btn {
+  background: #8B1A2B;
+  border-color: #8B1A2B;
+  color: #fff;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+}
+body.theme-classic .visit-btn:hover {
+  background: #C4A265;
+  border-color: #C4A265;
+  color: #1B3A5C;
+}

@@ -1,0 +1,113 @@
+/**
+ * International.css — modern international church standard
+ * Hillsong/Elevation-style: bold hero, cards, pills, responsive video.
+ * Loaded after hope.css; safe additive layer (no resets).
+ */
+
+/* Header CTA group */
+.header-cta-group { display: inline-block; white-space: nowrap; }
+.header-cta-group .btn { margin-left: 8px; }
+
+/* Eyebrow + headings (match existing theme hooks) */
+.eyebrow {
+  display: inline-block; text-transform: uppercase; letter-spacing: 2px;
+  font-size: 12px; font-weight: 700; color: #b8860b; margin-bottom: 8px;
+}
+.intl-meta { color: #777; font-size: 13px; }
+.intl-body-text { font-size: 16px; line-height: 1.8; color: #444; }
+.intl-pill {
+  display: inline-block; background: #f3ead3; color: #8a6d1b; border-radius: 999px;
+  padding: 3px 12px; font-size: 12px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .5px; margin-bottom: 8px;
+}
+.intl-live-badge {
+  display: inline-block; background: #c0392b; color: #fff; border-radius: 999px;
+  padding: 6px 16px; font-weight: 800; letter-spacing: 1px; font-size: 12px;
+  text-transform: uppercase; animation: intl-pulse 1.6s infinite;
+}
+.intl-live-badge .fa { font-size: 10px; margin-right: 6px; }
+@keyframes intl-pulse { 0%,100% { opacity: 1; } 50% { opacity: .55; } }
+
+/* Responsive video */
+.intl-video-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; background: #000; box-shadow: 0 8px 30px rgba(0,0,0,.15); }
+.intl-video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+.intl-video-live { margin: 18px 0 22px; }
+.intl-feature-sermon { border-left: 4px solid #d4a017; }
+
+/* Filter row */
+.intl-filter-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+.intl-inline-form { display: flex; gap: 8px; align-items: center; }
+.intl-inline-form select.form-control { min-width: 200px; }
+
+/* Sermon cards */
+.intl-sermon-card {
+  background: #fff; border-radius: 12px; overflow: hidden; margin-bottom: 24px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.08); transition: transform .25s ease, box-shadow .25s ease;
+  border: 1px solid #eee;
+}
+.intl-sermon-card:hover { transform: translateY(-4px); box-shadow: 0 10px 34px rgba(0,0,0,.14); }
+.intl-sermon-thumb { display: block; position: relative; aspect-ratio: 16/9; background: #111; overflow: hidden; }
+.intl-sermon-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.intl-sermon-thumb-fallback { display: flex; align-items: center; justify-content: center; font-size: 42px; color: #d4a017; background: linear-gradient(135deg,#1a1a1a,#333); min-height: 180px; }
+.intl-play {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  width: 56px; height: 56px; border-radius: 50%; background: rgba(212,160,23,.95); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.35);
+}
+.intl-sermon-body { padding: 16px 18px 20px; }
+.intl-sermon-body h4 { margin: 6px 0 6px; font-size: 17px; line-height: 1.4; }
+.intl-sermon-body h4 a { color: #1a1a1a; }
+.intl-scripture { color: #8a6d1b; font-weight: 600; font-size: 13px; }
+
+/* Ministry cards */
+.intl-ministry-card {
+  background: #fff; border-radius: 12px; padding: 22px; margin-bottom: 24px;
+  border: 1px solid #eee; border-top: 4px solid #1a1a1a;
+  box-shadow: 0 4px 20px rgba(0,0,0,.06); transition: transform .25s ease, box-shadow .25s ease;
+}
+.intl-ministry-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+.intl-ministry-top h4 { margin: 4px 0 6px; font-size: 19px; }
+
+/* Testimonies */
+.intl-testimony { background: #fffdf6; border-left: 4px solid #d4a017; border-radius: 0 10px 10px 0; padding: 18px 20px; margin-bottom: 20px; box-shadow: 0 3px 14px rgba(0,0,0,.06); }
+.intl-testimony h4 { margin-top: 0; }
+.intl-testimony footer { color: #8a6d1b; font-weight: 700; }
+
+/* Lists + buttons */
+.intl-list { list-style: none; padding: 0; margin: 0 0 16px; }
+.intl-list li { padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+.intl-list li:last-child { border-bottom: 0; }
+.intl-btn-row { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
+.intl-share-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* Homepage new sections */
+.intl-home-band { background: linear-gradient(135deg,#141414 0%,#2b2b2b 100%); color: #fff; border-radius: 14px; padding: 34px 30px; margin-bottom: 30px; position: relative; overflow: hidden; }
+.intl-home-band h2 { color: #fff; margin-top: 6px; }
+.intl-home-band p { color: rgba(255,255,255,.82); }
+.intl-home-band .btn { margin-right: 10px; margin-top: 8px; }
+.intl-home-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr)); gap: 18px; margin-top: 20px; }
+.intl-home-card { background: #fff; border-radius: 12px; padding: 22px; border: 1px solid #eee; box-shadow: 0 4px 18px rgba(0,0,0,.06); }
+.intl-home-card .icon { width: 46px; height: 46px; border-radius: 12px; background: #f6ecd2; color: #8a6d1b; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 12px; }
+.intl-home-card h4 { margin: 0 0 6px; }
+.intl-home-card p { color: #666; font-size: 14px; }
+
+/* Newsletter band */
+.intl-newsletter-band { background: linear-gradient(135deg,#1a1a1a 0%,#3a2f14 100%); color: #fff; padding: 30px 0; }
+.intl-newsletter-band h3 { color: #fff; margin-top: 0; }
+.intl-newsletter-band p { color: rgba(255,255,255,.8); }
+.intl-newsletter-form { display: flex; gap: 10px; margin-top: 22px; }
+.intl-newsletter-form input { flex: 1; }
+@media (max-width: 767px) { .intl-newsletter-form { flex-direction: column; } }
+
+/* Sticky mobile CTA */
+.intl-mobile-cta { display: none; }
+@media (max-width: 767px) {
+  .header-cta-group { display: none; }
+  .intl-mobile-cta {
+    display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 999;
+    background: rgba(20,20,20,.97); padding: 10px 12px; gap: 10px; border-top: 1px solid #333;
+  }
+  .intl-mobile-cta .btn { flex: 1; }
+  body { padding-bottom: 64px; }
+}

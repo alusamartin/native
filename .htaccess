@@ -1,0 +1,32 @@
+# Grace Fellowship Church — Apache rules
+# Keep internal files (credentials, dumps, docs, scripts) off the public web.
+# Requires AllowOverride All (XAMPP's default for htdocs).
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # robots.txt is generated so its Sitemap line follows the configured site URL.
+    RewriteRule ^robots\.txt$ robots.php [L]
+
+    # Let certificate validation through.
+    RewriteRule ^\.well-known/ - [L]
+
+    # No dot-files or dot-directories (.git, .env, editor backups).
+    RewriteRule (^|/)\. - [F,L]
+
+    # Private folders: never served directly.
+    RewriteRule ^(secrets|database|docs|tools|includes|nbproject)(/|$) - [F,L]
+</IfModule>
+
+# Documentation, dumps and scripts are not web content.
+<FilesMatch "\.(md|sql|log|ini|bak|dist|sh|bat)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

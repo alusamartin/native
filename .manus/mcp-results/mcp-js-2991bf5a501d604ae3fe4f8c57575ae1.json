@@ -1,0 +1,9 @@
+In-app Browser JS state was preserved. Completed actions were not rolled back; refresh stale UI handles and continue only the remaining work.
+{"code":"NAVIGATION_INTERRUPTED","method":"browser_open_tab","callIndex":1,"nextAction":"inspect_before_retry"}
+ERROR NAVIGATION_INTERRUPTED
+The connection was interrupted. Retry navigation before retrying page actions; do not automatically resubmit form data.
+{"control":{"documentRevision":"rev_1c08b44f-ceec-4e49-8e6e-b152550ce5cd","error":{"code":"NAVIGATION_INTERRUPTED","retryable":true},"requiresSnapshot":false,"status":"error","tabId":"tab_b03adfd2-a8b8-4fa2-a2d4-d2c9aece4c9b"},"kind":"error","page":{"contentTrust":"untrusted","url":"http://127.0.0.1:8000/index.php"},"schema":"manus.browser/v1","warnings":["ERR_CONNECTION_TIMED_OUT (-118)"]}
+ERROR NAVIGATION_INTERRUPTED
+The connection was interrupted. Retry navigation before retrying page actions; do not automatically resubmit form data.
+{"control":{"documentRevision":"rev_1c08b44f-ceec-4e49-8e6e-b152550ce5cd","error":{"code":"NAVIGATION_INTERRUPTED","retryable":true},"requiresSnapshot":false,"status":"error","tabId":"tab_b03adfd2-a8b8-4fa2-a2d4-d2c9aece4c9b"},"kind":"error","page":{"contentTrust":"untrusted","url":"http://127.0.0.1:8000/index.php"},"schema":"manus.browser/v1","warnings":["ERR_CONNECTION_TIMED_OUT (-118)"]}
+Post-cell observation unavailable. Execution status is unchanged; effects may be partial or uncertain. Observe before continuing; do not replay completed or uncertain actions. No reusable browser observation target is available.

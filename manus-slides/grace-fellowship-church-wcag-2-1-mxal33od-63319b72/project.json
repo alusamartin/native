@@ -1,0 +1,75 @@
+{
+  "id": "grace-fellowship-church-wcag-2-1-mxal33od-63319b72",
+  "title": "Grace Fellowship Church — WCAG 2.1 Accessibility Review",
+  "designType": "deck",
+  "resourceUri": "manus-resource://manus-slides/deck/grace-fellowship-church-wcag-2-1-mxal33od-63319b72",
+  "widgetUri": "manus-widget://manus-slides/studio/deck/grace-fellowship-church-wcag-2-1-mxal33od-63319b72",
+  "versionId": "v-mxal349z-16ad4170",
+  "projectDir": "C:\\xampp\\htdocs\\native\\manus-slides\\grace-fellowship-church-wcag-2-1-mxal33od-63319b72",
+  "activeFile": "cover.xml",
+  "files": [],
+  "scaffolds": [],
+  "viewState": {
+    "mode": "preview",
+    "zoom": 1,
+    "slide_ids": [
+      "cover",
+      "why_it_matters",
+      "navigation_fixes",
+      "shared_components",
+      "live_regions",
+      "checklist",
+      "next_steps"
+    ],
+    "outline": [
+      {
+        "id": "cover",
+        "title": "WCAG 2.1 accessibility review",
+        "summary": "Grace Fellowship Church navigation, mobile drawer, and shared component improvements. Include the review scope and current validation boundary. [title, subtitle, and one meta line]",
+        "state": "edit_pending"
+      },
+      {
+        "id": "why_it_matters",
+        "title": "What changed and why",
+        "summary": "Summarize the interface goals: grouped navigation, responsive drawer behavior, keyboard access, ARIA semantics, and performance-conscious CSS. [5 items, each with a one-line explanation]",
+        "state": "edit_pending"
+      },
+      {
+        "id": "navigation_fixes",
+        "title": "Navigation and mobile drawer fixes",
+        "summary": "Explain desktop menubar roving tabindex and arrow-key behavior, mobile parent links plus disclosure buttons, labelled dialog semantics, focus trap, Escape handling, and focus return. [6 items, each with a one-line explanation]",
+        "state": "edit_pending"
+      },
+      {
+        "id": "shared_components",
+        "title": "Shared component accessibility fixes",
+        "summary": "Cover breadcrumb landmark/current page, newsletter label, quick-actions navigation landmark, Facebook iframe title, and accessible alert dismiss buttons. [5 items, each with a one-line explanation]",
+        "state": "edit_pending"
+      },
+      {
+        "id": "live_regions",
+        "title": "Live-region behavior for alerts",
+        "summary": "Explain the implemented status model: role alert plus assertive announcement for errors; role status plus polite announcement for successful confirmations; aria-atomic true; accessible dismiss button labels. [4 items, each with a one-line explanation]",
+        "state": "edit_pending"
+      },
+      {
+        "id": "checklist",
+        "title": "WCAG 2.1 checklist snapshot",
+        "summary": "Present a compact matrix across Perceivable, Operable, Understandable, and Robust, distinguishing source-verified passes from live-pending items and action-needed gaps. [4 columns or grouped sections with status labels]",
+        "state": "edit_pending"
+      },
+      {
+        "id": "next_steps",
+        "title": "Validation boundary and next steps",
+        "summary": "State what has passed in source validation and what remains: reachable browser preview, Lighthouse/axe, cross-browser keyboard testing, screen reader testing, 200% zoom, 320px reflow, and placeholder-link cleanup. [6 items, each with an owner-neutral next action]",
+        "state": "edit_pending"
+      }
+    ],
+    "generate_mode": "pptx",
+    "isPptxSlides": true,
+    "deck_topic": "report",
+    "style_request": "Grace Fellowship Church brand context. Use a polished, calm church communications style with a deep charcoal/navy base, warm gold accent, white content surfaces, and strong accessible contrast. Keep the presentation concise and executive-friendly; use diagrams and native shapes where they clarify navigation and audit status. No decorative imagery is required."
+  },
+  "createdAt": "2026-12-05T15:45:05.629Z",
+  "updatedAt": "2026-12-05T15:45:06.125Z"
+}
